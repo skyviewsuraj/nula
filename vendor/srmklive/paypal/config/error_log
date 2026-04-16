@@ -1,0 +1,4 @@
+[06-Nov-2025 12:30:56 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/nula/public_html/vendor/srmklive/paypal/config/config.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/srmklive/paypal/config/config.php on line 8

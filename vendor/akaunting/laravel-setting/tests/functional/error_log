@@ -1,0 +1,4 @@
+[09-Nov-2025 23:48:12 UTC] PHP Fatal error:  Uncaught Error: Class "PHPUnit_Framework_TestCase" not found in /home/nula/public_html/vendor/akaunting/laravel-setting/tests/functional/AbstractFunctionalTest.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/akaunting/laravel-setting/tests/functional/AbstractFunctionalTest.php on line 5

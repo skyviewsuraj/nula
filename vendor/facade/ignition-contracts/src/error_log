@@ -1,0 +1,8 @@
+[08-Nov-2025 00:07:12 UTC] PHP Fatal error:  Uncaught Error: Interface "Facade\IgnitionContracts\Solution" not found in /home/nula/public_html/vendor/facade/ignition-contracts/src/RunnableSolution.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/facade/ignition-contracts/src/RunnableSolution.php on line 5
+[10-Nov-2025 13:21:12 UTC] PHP Fatal error:  Uncaught Error: Interface "Facade\IgnitionContracts\Solution" not found in /home/nula/public_html/vendor/facade/ignition-contracts/src/BaseSolution.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/facade/ignition-contracts/src/BaseSolution.php on line 5

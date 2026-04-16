@@ -1,0 +1,180 @@
+[05-Nov-2025 14:31:59 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/DeliveryBoyAccountsSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/DeliveryBoyAccountsSeeder.php on line 9
+[05-Nov-2025 14:53:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/RestaurantCuisinesTableSeeder.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/RestaurantCuisinesTableSeeder.php on line 7
+[05-Nov-2025 15:20:35 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/OrderLineItemTableSeeder.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/OrderLineItemTableSeeder.php on line 7
+[05-Nov-2025 15:23:25 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/PushNotificationsSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/PushNotificationsSeeder.php on line 8
+[05-Nov-2025 15:26:44 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/TransactionsTablesSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/TransactionsTablesSeeder.php on line 8
+[05-Nov-2025 15:29:00 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/ThemeSettingsTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/ThemeSettingsTableSeeder.php on line 8
+[05-Nov-2025 16:09:26 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/BestSellingCategorySeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/BestSellingCategorySeeder.php on line 8
+[05-Nov-2025 16:12:13 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/MenuItemVariationsSeeder.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/MenuItemVariationsSeeder.php on line 7
+[05-Nov-2025 16:13:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/RolePermissionTableSeeder.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/RolePermissionTableSeeder.php on line 10
+[05-Nov-2025 16:47:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/OrderHistoryTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/OrderHistoryTableSeeder.php on line 8
+[05-Nov-2025 16:48:42 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/DineinOrdersTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/DineinOrdersTableSeeder.php on line 9
+[05-Nov-2025 16:50:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/DeliveryStatusHistoriesSeeder.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/DeliveryStatusHistoriesSeeder.php on line 7
+[05-Nov-2025 16:53:04 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/FooterMenuSections.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/FooterMenuSections.php on line 7
+[05-Nov-2025 17:29:20 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/DatabaseSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/DatabaseSeeder.php on line 8
+[05-Nov-2025 18:19:39 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/RestaurentRattingSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/RestaurentRattingSeeder.php on line 9
+[05-Nov-2025 18:24:34 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/CategoryMenuItemsSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/CategoryMenuItemsSeeder.php on line 9
+[05-Nov-2025 18:37:48 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/RestaurantTableSeeder.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/RestaurantTableSeeder.php on line 15
+[05-Nov-2025 20:36:23 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/TemplateTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/TemplateTableSeeder.php on line 8
+[05-Nov-2025 21:36:35 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/PermissionTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/PermissionTableSeeder.php on line 8
+[05-Nov-2025 21:41:10 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/RequestWithdrawSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/RequestWithdrawSeeder.php on line 8
+[05-Nov-2025 21:48:32 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/ReservationsSeeder.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/ReservationsSeeder.php on line 7
+[05-Nov-2025 21:52:45 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/ExpenseTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/ExpenseTableSeeder.php on line 9
+[05-Nov-2025 23:13:01 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/MenuItemOptionsSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/MenuItemOptionsSeeder.php on line 8
+[05-Nov-2025 23:16:23 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/CollectionTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/CollectionTableSeeder.php on line 8
+[05-Nov-2025 23:17:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/BackendMenuTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/BackendMenuTableSeeder.php on line 8
+[06-Nov-2025 00:23:52 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/CategoryTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/CategoryTableSeeder.php on line 9
+[06-Nov-2025 01:05:47 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/AdminPermissionTableSeeder.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/AdminPermissionTableSeeder.php on line 10
+[06-Nov-2025 01:11:59 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/InvoicesTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/InvoicesTableSeeder.php on line 9
+[06-Nov-2025 01:13:00 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/CategoryProductTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/CategoryProductTableSeeder.php on line 8
+[06-Nov-2025 01:19:04 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/CuisineTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/CuisineTableSeeder.php on line 9
+[06-Nov-2025 01:27:48 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/OrderTableSeeder.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/OrderTableSeeder.php on line 13
+[06-Nov-2025 03:22:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/WaiterTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/WaiterTableSeeder.php on line 9
+[06-Nov-2025 03:30:10 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/BannerTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/BannerTableSeeder.php on line 9
+[06-Nov-2025 03:38:44 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/SettingTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/SettingTableSeeder.php on line 8
+[06-Nov-2025 03:43:29 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/PageTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/PageTableSeeder.php on line 9
+[06-Nov-2025 03:44:31 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/RoleTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/RoleTableSeeder.php on line 8
+[06-Nov-2025 03:45:34 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/UserTableSeeder.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/UserTableSeeder.php on line 11
+[06-Nov-2025 03:47:39 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/BankTableSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/BankTableSeeder.php on line 8
+[06-Nov-2025 05:10:28 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/MediaTableSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/MediaTableSeeder.php on line 9
+[06-Nov-2025 07:07:35 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/DiscountsSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/DiscountsSeeder.php on line 9
+[06-Nov-2025 08:18:57 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/MenuItemSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/MenuItemSeeder.php on line 8
+[06-Nov-2025 08:22:48 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/BalancesSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/BalancesSeeder.php on line 9
+[06-Nov-2025 08:23:43 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/LanguageSeeder.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/LanguageSeeder.php on line 9
+[06-Nov-2025 08:25:53 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/WithdrawSeeder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/WithdrawSeeder.php on line 8
+[06-Nov-2025 11:16:21 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Seeder" not found in /home/nula/public_html/database/seeders/AddressTableSeeder.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/seeders/AddressTableSeeder.php on line 11

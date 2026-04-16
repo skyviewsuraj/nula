@@ -1,0 +1,4 @@
+[06-Nov-2025 06:36:37 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function auth() in /home/nula/public_html/resources/views/frontend/partials/_nav.blade.php:149
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/resources/views/frontend/partials/_nav.blade.php on line 149

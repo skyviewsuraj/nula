@@ -1,0 +1,8 @@
+[07-Nov-2025 04:51:01 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/nula/public_html/vendor/spatie/laravel-ignition/config/ignition.php:45
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-ignition/config/ignition.php on line 45
+[07-Nov-2025 10:50:33 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/nula/public_html/vendor/spatie/laravel-ignition/config/flare.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-ignition/config/flare.php on line 30

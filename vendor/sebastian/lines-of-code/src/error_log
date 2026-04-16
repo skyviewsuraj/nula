@@ -1,0 +1,4 @@
+[05-Nov-2025 15:24:14 UTC] PHP Fatal error:  Uncaught Error: Class "PhpParser\NodeVisitorAbstract" not found in /home/nula/public_html/vendor/sebastian/lines-of-code/src/LineCountingVisitor.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sebastian/lines-of-code/src/LineCountingVisitor.php on line 21

@@ -1,0 +1,12 @@
+[08-Nov-2025 15:52:54 UTC] PHP Fatal error:  Uncaught Error: Class "GuzzleHttp\Promise\RejectionException" not found in /home/nula/public_html/vendor/guzzlehttp/promises/src/AggregateException.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/guzzlehttp/promises/src/AggregateException.php on line 10
+[10-Nov-2025 01:10:54 UTC] PHP Fatal error:  Uncaught Error: Class "GuzzleHttp\Promise\RejectionException" not found in /home/nula/public_html/vendor/guzzlehttp/promises/src/CancellationException.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/guzzlehttp/promises/src/CancellationException.php on line 10
+[10-Nov-2025 08:52:43 UTC] PHP Fatal error:  Uncaught Error: Interface "GuzzleHttp\Promise\PromiseInterface" not found in /home/nula/public_html/vendor/guzzlehttp/promises/src/RejectedPromise.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/guzzlehttp/promises/src/RejectedPromise.php on line 15

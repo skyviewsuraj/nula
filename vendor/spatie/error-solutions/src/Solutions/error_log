@@ -1,0 +1,6 @@
+[07-Nov-2025 23:55:07 UTC] PHP Fatal error:  Trait "Spatie\ErrorSolutions\Solutions\Concerns\IsProvidedByFlare" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/Solutions/SuggestImportSolution.php on line 8
+[08-Nov-2025 00:03:56 UTC] PHP Fatal error:  Uncaught Error: Interface "Illuminate\Contracts\Support\Arrayable" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/Solutions/SolutionTransformer.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/src/Solutions/SolutionTransformer.php on line 9
+[08-Nov-2025 00:07:58 UTC] PHP Fatal error:  Trait "Spatie\ErrorSolutions\Solutions\Concerns\IsProvidedByFlare" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/Solutions/SuggestCorrectVariableNameSolution.php on line 8

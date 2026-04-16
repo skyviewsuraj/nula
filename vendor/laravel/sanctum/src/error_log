@@ -1,0 +1,8 @@
+[05-Nov-2025 21:08:24 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/vendor/laravel/sanctum/src/PersonalAccessToken.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/laravel/sanctum/src/PersonalAccessToken.php on line 8
+[10-Nov-2025 07:40:44 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/laravel/sanctum/src/SanctumServiceProvider.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/laravel/sanctum/src/SanctumServiceProvider.php on line 14

@@ -1,0 +1,8 @@
+[08-Nov-2025 03:13:44 UTC] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Client\ClientExceptionInterface" not found in /home/nula/public_html/vendor/psr/http-client/src/NetworkExceptionInterface.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/psr/http-client/src/NetworkExceptionInterface.php on line 14
+[08-Nov-2025 03:15:48 UTC] PHP Fatal error:  Uncaught Error: Interface "Psr\Http\Client\ClientExceptionInterface" not found in /home/nula/public_html/vendor/psr/http-client/src/RequestExceptionInterface.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/psr/http-client/src/RequestExceptionInterface.php on line 14

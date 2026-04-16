@@ -1,0 +1,5 @@
+[05-Nov-2025 14:37:40 UTC] PHP Warning:  Undefined variable $permissionList in /home/nula/public_html/resources/views/admin/role/show.blade.php on line 37
+[05-Nov-2025 14:37:40 UTC] PHP Fatal error:  Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in /home/nula/public_html/resources/views/admin/role/show.blade.php:37
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/resources/views/admin/role/show.blade.php on line 37

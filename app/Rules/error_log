@@ -1,0 +1,8 @@
+[06-Nov-2025 11:47:53 UTC] PHP Fatal error:  Uncaught Error: Interface "Illuminate\Contracts\Validation\Rule" not found in /home/nula/public_html/app/Rules/IniAmount.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Rules/IniAmount.php on line 7
+[06-Nov-2025 13:31:18 UTC] PHP Fatal error:  Uncaught Error: Interface "Illuminate\Contracts\Validation\Rule" not found in /home/nula/public_html/app/Rules/ValidCoupon.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Rules/ValidCoupon.php on line 10

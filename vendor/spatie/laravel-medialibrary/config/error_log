@@ -1,0 +1,4 @@
+[06-Nov-2025 04:59:02 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/nula/public_html/vendor/spatie/laravel-medialibrary/config/media-library.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-medialibrary/config/media-library.php on line 9

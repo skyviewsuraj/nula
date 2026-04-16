@@ -1,0 +1,4 @@
+[09-Nov-2025 13:57:39 UTC] PHP Fatal error:  Uncaught Error: Class "Composer\Pcre\PcreException" not found in /home/nula/public_html/vendor/composer/pcre/src/UnexpectedNullMatchException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/composer/pcre/src/UnexpectedNullMatchException.php on line 14

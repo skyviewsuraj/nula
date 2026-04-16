@@ -1,0 +1,4 @@
+[08-Nov-2025 00:14:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/simplesoftwareio/simple-qrcode/src/QrCodeServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/simplesoftwareio/simple-qrcode/src/QrCodeServiceProvider.php on line 7

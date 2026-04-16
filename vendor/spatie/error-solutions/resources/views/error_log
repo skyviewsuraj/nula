@@ -1,0 +1,5 @@
+[06-Nov-2025 02:24:11 UTC] PHP Warning:  Undefined variable $viewModel in /home/nula/public_html/vendor/spatie/error-solutions/resources/views/aiPrompt.php on line 5
+[06-Nov-2025 02:24:11 UTC] PHP Fatal error:  Uncaught Error: Call to a member function applicationType() on null in /home/nula/public_html/vendor/spatie/error-solutions/resources/views/aiPrompt.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/resources/views/aiPrompt.php on line 5

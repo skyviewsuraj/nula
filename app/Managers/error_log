@@ -1,0 +1,20 @@
+[05-Nov-2025 22:14:32 UTC] PHP Fatal error:  Uncaught Error: Class "RachidLaasri\LaravelInstaller\Helpers\EnvironmentManager" not found in /home/nula/public_html/app/Managers/EnvironmentManager.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Managers/EnvironmentManager.php on line 10
+[07-Nov-2025 19:24:59 UTC] PHP Fatal error:  Uncaught Error: Class "RachidLaasri\LaravelInstaller\Helpers\EnvironmentManager" not found in /home/nula/public_html/app/Managers/EnvironmentManager.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Managers/EnvironmentManager.php on line 10
+[07-Nov-2025 19:39:22 UTC] PHP Fatal error:  Uncaught Error: Class "RachidLaasri\LaravelInstaller\Helpers\EnvironmentManager" not found in /home/nula/public_html/app/Managers/EnvironmentManager.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Managers/EnvironmentManager.php on line 10
+[07-Nov-2025 19:51:35 UTC] PHP Fatal error:  Uncaught Error: Class "RachidLaasri\LaravelInstaller\Helpers\EnvironmentManager" not found in /home/nula/public_html/app/Managers/EnvironmentManager.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Managers/EnvironmentManager.php on line 10
+[07-Nov-2025 20:07:09 UTC] PHP Fatal error:  Uncaught Error: Class "RachidLaasri\LaravelInstaller\Helpers\EnvironmentManager" not found in /home/nula/public_html/app/Managers/EnvironmentManager.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Managers/EnvironmentManager.php on line 10

@@ -1,0 +1,12 @@
+[06-Nov-2025 04:56:56 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/nula/public_html/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Kernel.php on line 7
+[07-Nov-2025 20:09:39 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/nula/public_html/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Kernel.php on line 7
+[07-Nov-2025 20:22:41 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/nula/public_html/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Kernel.php on line 7

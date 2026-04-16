@@ -1,0 +1,4 @@
+[10-Nov-2025 06:38:06 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/pragmarx/countries-laravel/src/package/ServiceProvider.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/pragmarx/countries-laravel/src/package/ServiceProvider.php on line 17

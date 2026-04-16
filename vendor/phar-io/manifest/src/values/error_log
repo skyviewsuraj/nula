@@ -1,0 +1,5 @@
+[10-Nov-2025 03:20:16 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Requirement" not found in /home/nula/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/values/PhpExtensionRequirement.php on line 13
+[10-Nov-2025 06:11:50 UTC] PHP Fatal error:  Could not check compatibility between PharIo\Manifest\BundledComponentCollection::getIterator(): PharIo\Manifest\BundledComponentCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class PharIo\Manifest\BundledComponentCollectionIterator is not available in /home/nula/public_html/vendor/phar-io/manifest/src/values/BundledComponentCollection.php on line 37

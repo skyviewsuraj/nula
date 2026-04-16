@@ -1,0 +1,8 @@
+[11-Nov-2025 03:34:47 UTC] PHP Fatal error:  Uncaught Error: Interface "Anand\LaravelPaytmWallet\Contracts\Provider" not found in /home/nula/public_html/vendor/anandsiddharth/laravel-paytm-wallet/src/Providers/PaytmWalletProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/anandsiddharth/laravel-paytm-wallet/src/Providers/PaytmWalletProvider.php on line 8
+[11-Nov-2025 03:36:54 UTC] PHP Fatal error:  Uncaught Error: Class "Anand\LaravelPaytmWallet\Providers\PaytmWalletProvider" not found in /home/nula/public_html/vendor/anandsiddharth/laravel-paytm-wallet/src/Providers/StatusCheckProvider.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/anandsiddharth/laravel-paytm-wallet/src/Providers/StatusCheckProvider.php on line 6

@@ -1,0 +1,8 @@
+[10-Nov-2025 00:14:58 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/database/migrations/2015_08_17_185144_authors.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/database/migrations/2015_08_17_185144_authors.php on line 11
+[10-Nov-2025 00:18:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/database/migrations/2013_11_04_163552_posts.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/database/migrations/2013_11_04_163552_posts.php on line 11

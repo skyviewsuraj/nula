@@ -1,0 +1,8 @@
+[06-Nov-2025 07:59:03 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Console\Kernel" not found in /home/nula/public_html/app/Console/Kernel.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Console/Kernel.php on line 8
+[07-Nov-2025 21:07:44 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Console\Kernel" not found in /home/nula/public_html/app/Console/Kernel.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Console/Kernel.php on line 8

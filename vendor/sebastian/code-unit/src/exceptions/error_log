@@ -1,0 +1,8 @@
+[07-Nov-2025 04:59:31 UTC] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CodeUnit\Exception" not found in /home/nula/public_html/vendor/sebastian/code-unit/src/exceptions/InvalidCodeUnitException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sebastian/code-unit/src/exceptions/InvalidCodeUnitException.php on line 14
+[08-Nov-2025 02:12:59 UTC] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CodeUnit\Exception" not found in /home/nula/public_html/vendor/sebastian/code-unit/src/exceptions/ReflectionException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sebastian/code-unit/src/exceptions/ReflectionException.php on line 14

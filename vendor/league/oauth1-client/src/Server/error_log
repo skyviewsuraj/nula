@@ -1,0 +1,20 @@
+[08-Nov-2025 02:31:29 UTC] PHP Fatal error:  Uncaught Error: Class "League\OAuth1\Client\Server\Server" not found in /home/nula/public_html/vendor/league/oauth1-client/src/Server/Trello.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/league/oauth1-client/src/Server/Trello.php on line 8
+[09-Nov-2025 23:56:30 UTC] PHP Fatal error:  Uncaught Error: Class "League\OAuth1\Client\Server\Server" not found in /home/nula/public_html/vendor/league/oauth1-client/src/Server/Xing.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/league/oauth1-client/src/Server/Xing.php on line 7
+[10-Nov-2025 03:04:56 UTC] PHP Fatal error:  Uncaught Error: Class "League\OAuth1\Client\Server\Server" not found in /home/nula/public_html/vendor/league/oauth1-client/src/Server/Tumblr.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/league/oauth1-client/src/Server/Tumblr.php on line 9
+[10-Nov-2025 12:49:49 UTC] PHP Fatal error:  Uncaught Error: Class "League\OAuth1\Client\Server\Server" not found in /home/nula/public_html/vendor/league/oauth1-client/src/Server/X.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/league/oauth1-client/src/Server/X.php on line 8
+[10-Nov-2025 13:36:47 UTC] PHP Fatal error:  Uncaught Error: Class "League\OAuth1\Client\Server\Server" not found in /home/nula/public_html/vendor/league/oauth1-client/src/Server/Bitbucket.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/league/oauth1-client/src/Server/Bitbucket.php on line 7

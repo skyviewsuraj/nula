@@ -1,0 +1,4 @@
+[07-Nov-2025 04:45:12 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/jackiedo/timezonelist/src/TimezonelistServiceProvider.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/jackiedo/timezonelist/src/TimezonelistServiceProvider.php on line 15

@@ -1,0 +1,4 @@
+[05-Nov-2025 17:03:49 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function asset() in /home/nula/public_html/resources/views/vendor/translation-manager/index.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/resources/views/vendor/translation-manager/index.php on line 6

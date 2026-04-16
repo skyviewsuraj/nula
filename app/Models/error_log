@@ -1,0 +1,324 @@
+[05-Nov-2025 14:51:47 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryStatusHistories.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryStatusHistories.php on line 9
+[05-Nov-2025 16:15:12 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryBoyAccount.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryBoyAccount.php on line 9
+[05-Nov-2025 16:16:10 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/BestSellingCategory.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/BestSellingCategory.php on line 7
+[05-Nov-2025 20:11:30 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Table.php on line 8
+[05-Nov-2025 20:16:25 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Order.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Order.php on line 17
+[05-Nov-2025 20:21:53 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Addon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Addon.php on line 9
+[05-Nov-2025 20:55:09 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/PushNotification.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/PushNotification.php on line 10
+[05-Nov-2025 21:58:55 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/MenuItemVariation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/MenuItemVariation.php on line 7
+[06-Nov-2025 00:57:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/CategoryProduct.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/CategoryProduct.php on line 7
+[06-Nov-2025 01:02:25 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/RequestWithdraw.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/RequestWithdraw.php on line 8
+[06-Nov-2025 02:29:09 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/BestSellingCategory.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/BestSellingCategory.php on line 7
+[06-Nov-2025 02:30:05 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryStatusHistories.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryStatusHistories.php on line 9
+[06-Nov-2025 02:31:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Order.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Order.php on line 17
+[06-Nov-2025 02:32:10 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Table.php on line 8
+[06-Nov-2025 02:33:11 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/PushNotification.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/PushNotification.php on line 10
+[06-Nov-2025 02:35:22 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/MenuItemVariation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/MenuItemVariation.php on line 7
+[06-Nov-2025 02:36:25 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/CategoryProduct.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/CategoryProduct.php on line 7
+[06-Nov-2025 02:37:29 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Addon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Addon.php on line 9
+[06-Nov-2025 02:38:32 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/RequestWithdraw.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/RequestWithdraw.php on line 8
+[06-Nov-2025 02:47:42 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/CategoryProduct.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/CategoryProduct.php on line 7
+[06-Nov-2025 02:47:59 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Table.php on line 8
+[06-Nov-2025 02:48:59 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Order.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Order.php on line 17
+[06-Nov-2025 02:50:02 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Addon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Addon.php on line 9
+[06-Nov-2025 02:51:04 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryStatusHistories.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryStatusHistories.php on line 9
+[06-Nov-2025 02:52:05 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryBoyAccount.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryBoyAccount.php on line 9
+[06-Nov-2025 02:54:12 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/MenuItemVariation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/MenuItemVariation.php on line 7
+[06-Nov-2025 02:55:07 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/PushNotification.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/PushNotification.php on line 10
+[06-Nov-2025 02:56:10 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/BestSellingCategory.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/BestSellingCategory.php on line 7
+[06-Nov-2025 02:57:15 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/RequestWithdraw.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/RequestWithdraw.php on line 8
+[06-Nov-2025 03:07:22 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryStatusHistories.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryStatusHistories.php on line 9
+[06-Nov-2025 03:07:58 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/MenuItemVariation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/MenuItemVariation.php on line 7
+[06-Nov-2025 03:08:22 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/RequestWithdraw.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/RequestWithdraw.php on line 8
+[06-Nov-2025 03:09:24 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/BestSellingCategory.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/BestSellingCategory.php on line 7
+[06-Nov-2025 03:10:24 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryBoyAccount.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryBoyAccount.php on line 9
+[06-Nov-2025 03:12:34 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Addon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Addon.php on line 9
+[06-Nov-2025 03:14:34 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/CategoryProduct.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/CategoryProduct.php on line 7
+[06-Nov-2025 03:15:30 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Order.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Order.php on line 17
+[06-Nov-2025 03:16:31 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/PushNotification.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/PushNotification.php on line 10
+[06-Nov-2025 03:20:49 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/MenuItemVariation.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/MenuItemVariation.php on line 7
+[06-Nov-2025 03:21:51 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryBoyAccount.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryBoyAccount.php on line 9
+[06-Nov-2025 03:23:52 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/RequestWithdraw.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/RequestWithdraw.php on line 8
+[06-Nov-2025 03:24:55 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/BestSellingCategory.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/BestSellingCategory.php on line 7
+[06-Nov-2025 03:25:56 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/PaymentSetting.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/PaymentSetting.php on line 7
+[06-Nov-2025 03:26:58 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Addon.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Addon.php on line 9
+[06-Nov-2025 03:28:00 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/DeliveryStatusHistories.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/DeliveryStatusHistories.php on line 9
+[06-Nov-2025 04:57:59 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Otp.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Otp.php on line 8
+[06-Nov-2025 05:01:04 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Bank.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Bank.php on line 9
+[06-Nov-2025 05:03:04 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Auth\User" not found in /home/nula/public_html/app/Models/User.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/User.php on line 28
+[06-Nov-2025 05:07:39 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Slider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Slider.php on line 7
+[06-Nov-2025 05:08:22 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Coupon.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Coupon.php on line 17
+[06-Nov-2025 05:11:25 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Banner.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Banner.php on line 9
+[06-Nov-2025 05:15:36 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Report.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Report.php on line 12
+[06-Nov-2025 05:16:28 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Ledger.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Ledger.php on line 7
+[06-Nov-2025 07:50:11 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Template.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Template.php on line 7
+[06-Nov-2025 07:52:02 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Cuisine.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Cuisine.php on line 15
+[06-Nov-2025 07:55:06 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Gateway.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Gateway.php on line 7
+[06-Nov-2025 07:58:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Language.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Language.php on line 8
+[06-Nov-2025 08:48:46 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/RestaurantRating.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/RestaurantRating.php on line 12
+[06-Nov-2025 10:12:03 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/QrCode.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/QrCode.php on line 5
+[06-Nov-2025 11:26:14 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/RestaurantCuisine.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/RestaurantCuisine.php on line 7
+[06-Nov-2025 11:33:44 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/FooterMenuSection.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/FooterMenuSection.php on line 8
+[06-Nov-2025 11:39:05 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Invoice.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Invoice.php on line 9
+[06-Nov-2025 11:40:53 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Category.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Category.php on line 14
+[06-Nov-2025 11:44:55 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Withdraw.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Withdraw.php on line 8
+[06-Nov-2025 11:45:46 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/Setting.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Setting.php on line 16
+[06-Nov-2025 11:49:57 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Discount.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Discount.php on line 8
+[06-Nov-2025 11:51:49 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/TimeSlot.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/TimeSlot.php on line 8
+[06-Nov-2025 11:55:58 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/MenuItem.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/MenuItem.php on line 16
+[06-Nov-2025 13:29:24 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Collection.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Collection.php on line 8
+[06-Nov-2025 13:32:16 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Restaurant.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Restaurant.php on line 26
+[06-Nov-2025 23:33:15 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/OrderHistory.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/OrderHistory.php on line 7
+[06-Nov-2025 23:33:59 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/OrderLineItem.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/OrderLineItem.php on line 7
+[06-Nov-2025 23:35:05 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/ThemeSettings.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/ThemeSettings.php on line 9
+[06-Nov-2025 23:38:56 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/OrderProduct.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/OrderProduct.php on line 5
+[07-Nov-2025 01:45:13 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/IPNStatus.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/IPNStatus.php on line 7
+[07-Nov-2025 03:11:12 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Transaction.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Transaction.php on line 10
+[07-Nov-2025 03:12:55 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Reservation.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Reservation.php on line 14
+[07-Nov-2025 03:15:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/BackendMenu.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/BackendMenu.php on line 7
+[07-Nov-2025 09:47:11 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/UserDeposit.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/UserDeposit.php on line 8
+[07-Nov-2025 09:48:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/nula/public_html/app/Models/BaseModel.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/BaseModel.php on line 8
+[10-Nov-2025 11:44:04 UTC] PHP Fatal error:  Uncaught Error: Class "App\Models\BaseModel" not found in /home/nula/public_html/app/Models/Category.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Models/Category.php on line 14

@@ -1,0 +1,5 @@
+[05-Nov-2025 16:45:33 UTC] PHP Warning:  Undefined variable $errors in /home/nula/public_html/resources/views/admin/setting/site.blade.php on line 85
+[05-Nov-2025 16:45:33 UTC] PHP Fatal error:  Uncaught Error: Call to a member function first() on null in /home/nula/public_html/resources/views/admin/setting/site.blade.php:85
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/resources/views/admin/setting/site.blade.php on line 85

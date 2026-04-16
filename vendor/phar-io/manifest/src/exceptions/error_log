@@ -1,0 +1,32 @@
+[07-Nov-2025 01:54:28 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/InvalidApplicationNameException.php on line 15
+[07-Nov-2025 04:53:48 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentException.php on line 15
+[07-Nov-2025 05:01:37 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentMapperException.php on line 15
+[07-Nov-2025 05:18:03 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ElementCollectionException.php on line 15
+[07-Nov-2025 11:10:58 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestElementException.php on line 15
+[07-Nov-2025 23:22:05 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/InvalidEmailException.php on line 15
+[08-Nov-2025 02:16:02 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestLoaderException.php on line 13
+[08-Nov-2025 15:00:04 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Manifest\Exception" not found in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/manifest/src/exceptions/ManifestDocumentLoadingException.php on line 16

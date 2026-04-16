@@ -1,0 +1,32 @@
+[07-Nov-2025 03:30:28 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/nula/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/constraints/AbstractVersionConstraint.php on line 12
+[07-Nov-2025 03:33:37 UTC] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/nula/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/constraints/AndVersionConstraintGroup.php on line 12
+[07-Nov-2025 05:02:29 UTC] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/nula/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/constraints/SpecificMajorVersionConstraint.php on line 12
+[07-Nov-2025 09:54:05 UTC] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/nula/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/constraints/OrVersionConstraintGroup.php on line 12
+[07-Nov-2025 10:19:48 UTC] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/nula/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/constraints/SpecificMajorAndMinorVersionConstraint.php on line 12
+[08-Nov-2025 00:48:11 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\VersionConstraint" not found in /home/nula/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/constraints/AnyVersionConstraint.php on line 12
+[08-Nov-2025 01:08:31 UTC] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/nula/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/constraints/ExactVersionConstraint.php on line 12
+[08-Nov-2025 01:39:33 UTC] PHP Fatal error:  Uncaught Error: Class "PharIo\Version\AbstractVersionConstraint" not found in /home/nula/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/constraints/GreaterThanOrEqualToVersionConstraint.php on line 12

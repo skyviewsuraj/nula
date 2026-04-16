@@ -1,0 +1,252 @@
+[05-Nov-2025 12:37:18 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2023_10_12_121925_add_deleted_at_to_restaurants_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2023_10_12_121925_add_deleted_at_to_restaurants_table.php on line 7
+[05-Nov-2025 12:37:21 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_01_01_133631_add_waiter_status_field_to_restaurants.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_01_01_133631_add_waiter_status_field_to_restaurants.php on line 7
+[05-Nov-2025 12:37:23 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_20_171044_create_pages.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_20_171044_create_pages.php on line 8
+[05-Nov-2025 12:38:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_01_25_130122_add_payment_method_to_withdraws.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_01_25_130122_add_payment_method_to_withdraws.php on line 7
+[05-Nov-2025 12:38:33 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_01_24_135409_create_banks_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_01_24_135409_create_banks_table.php on line 7
+[05-Nov-2025 12:39:34 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_20_171007_create_footer_menu_sections.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_20_171007_create_footer_menu_sections.php on line 7
+[05-Nov-2025 12:40:39 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_07_16_114819_create_otp_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_07_16_114819_create_otp_table.php on line 7
+[05-Nov-2025 12:41:42 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2014_10_12_000000_create_users_table.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2014_10_12_000000_create_users_table.php on line 10
+[05-Nov-2025 12:42:42 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_30_105431_create_gateways_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_30_105431_create_gateways_table.php on line 7
+[05-Nov-2025 12:43:46 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_02_13_121315_create_languages_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_02_13_121315_create_languages_table.php on line 7
+[05-Nov-2025 12:44:46 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_11_16_115104_create_templates_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_11_16_115104_create_templates_table.php on line 7
+[05-Nov-2025 12:48:43 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_04_18_183151_create_addons_table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_04_18_183151_create_addons_table.php on line 8
+[05-Nov-2025 12:50:30 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_05_03_074532_create_balances_table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_05_03_074532_create_balances_table.php on line 8
+[05-Nov-2025 12:51:30 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_02_04_151350_create_time_slots_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_02_04_151350_create_time_slots_table.php on line 7
+[05-Nov-2025 12:52:31 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_113855_create_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_113855_create_jobs_table.php on line 7
+[05-Nov-2025 12:53:32 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_062121_create_category_menu_items_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_062121_create_category_menu_items_table.php on line 7
+[05-Nov-2025 12:54:35 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2014_10_12_100000_create_password_resets_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2014_10_12_100000_create_password_resets_table.php on line 7
+[05-Nov-2025 12:55:38 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_10_24_051740_create_media_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_10_24_051740_create_media_table.php on line 7
+[05-Nov-2025 12:56:40 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_05_17_155917_create_reports_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_05_17_155917_create_reports_table.php on line 7
+[05-Nov-2025 12:57:42 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_063024_create_order_line_items_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_063024_create_order_line_items_table.php on line 7
+[05-Nov-2025 12:58:43 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_05_03_075008_create_transactions_table.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_05_03_075008_create_transactions_table.php on line 9
+[05-Nov-2025 12:59:48 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_061409_create_menu_items_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_061409_create_menu_items_table.php on line 7
+[05-Nov-2025 13:00:49 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_09_10_080029_create_backend_menus_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_09_10_080029_create_backend_menus_table.php on line 7
+[05-Nov-2025 13:01:51 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2019_08_19_000000_create_failed_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2019_08_19_000000_create_failed_jobs_table.php on line 7
+[05-Nov-2025 13:02:53 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_04_11_175528_add_cuisine_id_to_menu_items_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_04_11_175528_add_cuisine_id_to_menu_items_table.php on line 7
+[05-Nov-2025 13:04:00 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2024_11_14_132743_create_expenses_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2024_11_14_132743_create_expenses_table.php on line 7
+[05-Nov-2025 13:05:05 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_063722_create_settings_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_063722_create_settings_table.php on line 7
+[05-Nov-2025 13:07:08 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_05_26_155053_add_web_token_to_users.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_05_26_155053_add_web_token_to_users.php on line 7
+[05-Nov-2025 13:08:03 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_04_11_110236_create_restaurant_cuisines_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_04_11_110236_create_restaurant_cuisines_table.php on line 7
+[05-Nov-2025 13:09:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_12_110558_create_best_selling_category_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_12_110558_create_best_selling_category_table.php on line 7
+[05-Nov-2025 13:10:08 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_03_02_174656_add_provider_to_users.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_03_02_174656_add_provider_to_users.php on line 7
+[05-Nov-2025 13:11:12 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php on line 7
+[05-Nov-2025 13:12:17 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_055951_create_restaurants_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_055951_create_restaurants_table.php on line 7
+[05-Nov-2025 13:14:26 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_01_03_162509_create_qr_codes_table.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_01_03_162509_create_qr_codes_table.php on line 9
+[05-Nov-2025 13:15:27 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_01_02_131938_add_menu_number_field_to_menu_items_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_01_02_131938_add_menu_number_field_to_menu_items_table.php on line 7
+[05-Nov-2025 13:16:32 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_02_04_150801_create_tables_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_02_04_150801_create_tables_table.php on line 7
+[05-Nov-2025 13:17:35 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_07_07_142259_create_menu_item_options_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_07_07_142259_create_menu_item_options_table.php on line 7
+[05-Nov-2025 13:18:37 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_03_02_174658_update_settings_add_support_key.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_03_02_174658_update_settings_add_support_key.php on line 8
+[05-Nov-2025 13:20:46 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_09_24_141335_create_banners_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_09_24_141335_create_banners_table.php on line 7
+[05-Nov-2025 13:21:44 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_08_111835_create_user_deposits_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_08_111835_create_user_deposits_table.php on line 7
+[05-Nov-2025 13:22:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_15_071733_create_restaurant_ratings_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_15_071733_create_restaurant_ratings_table.php on line 7
+[05-Nov-2025 13:23:53 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_062315_create_orders_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_062315_create_orders_table.php on line 7
+[05-Nov-2025 13:24:57 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_03_07_162908_create_addresses_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_03_07_162908_create_addresses_table.php on line 7
+[05-Nov-2025 13:26:01 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_05_03_074808_create_invoices_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_05_03_074808_create_invoices_table.php on line 7
+[05-Nov-2025 13:27:02 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_055437_create_categories_table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_055437_create_categories_table.php on line 8
+[05-Nov-2025 13:28:10 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_07_14_221338_create_sliders_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_07_14_221338_create_sliders_table.php on line 7
+[05-Nov-2025 13:29:11 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_12_155325_create_request_withdraw_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_12_155325_create_request_withdraw_table.php on line 7
+[05-Nov-2025 13:30:16 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_08_140504_create_withdraws_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_08_140504_create_withdraws_table.php on line 7
+[05-Nov-2025 13:31:20 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_04_10_183151_create_cuisines_table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_04_10_183151_create_cuisines_table.php on line 8
+[05-Nov-2025 13:32:24 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_05_03_074929_create_ledgers_table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_05_03_074929_create_ledgers_table.php on line 8
+[05-Nov-2025 13:33:28 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_12_122641_create_delivery_boy_accounts_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_12_122641_create_delivery_boy_accounts_table.php on line 7
+[05-Nov-2025 13:34:31 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_11_16_115104_create_discounts_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_11_16_115104_create_discounts_table.php on line 7
+[05-Nov-2025 13:35:34 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_04_16_070938_create_order_histories_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_04_16_070938_create_order_histories_table.php on line 7
+[05-Nov-2025 13:36:36 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2014_04_02_193005_create_translations_table.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2014_04_02_193005_create_translations_table.php on line 6
+[05-Nov-2025 13:37:40 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_05_07_111209_create_notifications_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_05_07_111209_create_notifications_table.php on line 7
+[05-Nov-2025 13:39:45 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_10_13_125844_create_coupons_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_10_13_125844_create_coupons_table.php on line 7
+[05-Nov-2025 13:40:38 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_10_11_145937_create_collection_payments_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_10_11_145937_create_collection_payments_table.php on line 7
+[05-Nov-2025 13:42:47 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_07_07_141444_create_menu_item_variations_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_07_07_141444_create_menu_item_variations_table.php on line 7
+[05-Nov-2025 13:43:42 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_09_09_043116_create_permission_tables.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_09_09_043116_create_permission_tables.php on line 7
+[05-Nov-2025 13:45:49 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2024_05_15_135627_add_country_code_to_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2024_05_15_135627_add_country_code_to_users_table.php on line 7
+[05-Nov-2025 14:13:22 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2021_04_18_183151_create_reservations_table.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2021_04_18_183151_create_reservations_table.php on line 8
+[05-Nov-2025 14:17:37 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2020_05_19_061437_create_delivery_status_histories_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2020_05_19_061437_create_delivery_status_histories_table.php on line 7
+[05-Nov-2025 14:40:11 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/nula/public_html/database/migrations/2022_02_15_122629_create_push_notifications_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/database/migrations/2022_02_15_122629_create_push_notifications_table.php on line 7

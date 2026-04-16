@@ -1,0 +1,8 @@
+[06-Nov-2025 12:15:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Manager" not found in /home/nula/public_html/vendor/anandsiddharth/laravel-paytm-wallet/src/PaytmWalletManager.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/anandsiddharth/laravel-paytm-wallet/src/PaytmWalletManager.php on line 6
+[07-Nov-2025 17:24:37 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/anandsiddharth/laravel-paytm-wallet/src/PaytmWalletServiceProvider.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/anandsiddharth/laravel-paytm-wallet/src/PaytmWalletServiceProvider.php on line 9

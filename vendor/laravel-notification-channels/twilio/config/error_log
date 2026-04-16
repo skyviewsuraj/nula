@@ -1,0 +1,4 @@
+[07-Nov-2025 01:15:10 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/nula/public_html/vendor/laravel-notification-channels/twilio/config/twilio-notification-channel.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/laravel-notification-channels/twilio/config/twilio-notification-channel.php on line 4

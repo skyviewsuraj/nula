@@ -1,0 +1,4 @@
+[10-Nov-2025 12:58:24 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/nula/public_html/vendor/rachidlaasri/laravel-installer/src/Controllers/FinalController.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/rachidlaasri/laravel-installer/src/Controllers/FinalController.php on line 11

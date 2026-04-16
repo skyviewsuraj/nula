@@ -1,0 +1,4 @@
+[08-Nov-2025 04:33:31 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in /home/nula/public_html/resources/views/vendor/installer/layouts/master.blade.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/resources/views/vendor/installer/layouts/master.blade.php on line 17

@@ -1,0 +1,16 @@
+[07-Nov-2025 03:38:30 UTC] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CliParser\Exception" not found in /home/nula/public_html/vendor/sebastian/cli-parser/src/exceptions/AmbiguousOptionException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sebastian/cli-parser/src/exceptions/AmbiguousOptionException.php on line 15
+[07-Nov-2025 04:58:34 UTC] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CliParser\Exception" not found in /home/nula/public_html/vendor/sebastian/cli-parser/src/exceptions/UnknownOptionException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sebastian/cli-parser/src/exceptions/UnknownOptionException.php on line 15
+[10-Nov-2025 09:30:36 UTC] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CliParser\Exception" not found in /home/nula/public_html/vendor/sebastian/cli-parser/src/exceptions/RequiredOptionArgumentMissingException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sebastian/cli-parser/src/exceptions/RequiredOptionArgumentMissingException.php on line 15
+[10-Nov-2025 20:42:17 UTC] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\CliParser\Exception" not found in /home/nula/public_html/vendor/sebastian/cli-parser/src/exceptions/OptionDoesNotAllowArgumentException.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sebastian/cli-parser/src/exceptions/OptionDoesNotAllowArgumentException.php on line 15

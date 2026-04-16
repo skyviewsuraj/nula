@@ -1,0 +1,8 @@
+[06-Nov-2025 19:26:42 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/spatie/laravel-ignition/src/IgnitionServiceProvider.php:42
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-ignition/src/IgnitionServiceProvider.php on line 42
+[06-Nov-2025 23:05:04 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/vendor/spatie/laravel-ignition/src/ignition-routes.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-ignition/src/ignition-routes.php on line 9

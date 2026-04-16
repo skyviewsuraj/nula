@@ -1,0 +1,4 @@
+[06-Nov-2025 10:57:45 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/shipu/watchable/src/WatchableServiceProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/shipu/watchable/src/WatchableServiceProvider.php on line 10

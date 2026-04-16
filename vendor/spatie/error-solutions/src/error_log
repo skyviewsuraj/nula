@@ -1,0 +1,12 @@
+[05-Nov-2025 14:41:37 UTC] PHP Fatal error:  Uncaught Error: Interface "Spatie\ErrorSolutions\Contracts\SolutionProviderRepository" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviderRepository.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviderRepository.php on line 12
+[10-Nov-2025 09:59:00 UTC] PHP Fatal error:  Uncaught Error: Interface "Spatie\ErrorSolutions\Contracts\SolutionProviderRepository" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviderRepository.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviderRepository.php on line 12
+[10-Nov-2025 10:13:18 UTC] PHP Fatal error:  Uncaught Error: Interface "Spatie\ErrorSolutions\Contracts\SolutionProviderRepository" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviderRepository.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviderRepository.php on line 12

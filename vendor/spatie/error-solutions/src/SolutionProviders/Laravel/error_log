@@ -1,0 +1,8 @@
+[10-Nov-2025 20:45:39 UTC] PHP Fatal error:  Uncaught Error: Interface "Spatie\ErrorSolutions\Contracts\HasSolutionsForThrowable" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviders/Laravel/RunningLaravelDuskInProductionProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviders/Laravel/RunningLaravelDuskInProductionProvider.php on line 10
+[10-Nov-2025 21:09:05 UTC] PHP Fatal error:  Uncaught Error: Interface "Spatie\ErrorSolutions\Contracts\HasSolutionsForThrowable" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviders/Laravel/IncorrectValetDbCredentialsSolutionProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/src/SolutionProviders/Laravel/IncorrectValetDbCredentialsSolutionProvider.php on line 10

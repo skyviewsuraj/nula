@@ -1,0 +1,5 @@
+[05-Nov-2025 15:15:24 UTC] PHP Warning:  require_once(/home/nula/public_html/vendor/nesbot/carbon/vendor/autoload.php): Failed to open stream: No such file or directory in /home/nula/public_html/vendor/nesbot/carbon/sponsors.php on line 14
+[05-Nov-2025 15:15:24 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nula/public_html/vendor/nesbot/carbon/vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/nula/public_html/vendor/nesbot/carbon/sponsors.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/nesbot/carbon/sponsors.php on line 14

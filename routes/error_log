@@ -1,0 +1,100 @@
+[05-Nov-2025 11:13:38 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/web.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/web.php on line 73
+[05-Nov-2025 11:13:52 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/api.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/api.php on line 49
+[05-Nov-2025 11:16:13 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/nula/public_html/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/console.php on line 17
+[05-Nov-2025 12:27:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/nula/public_html/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/channels.php on line 16
+[05-Nov-2025 14:29:03 UTC] PHP Fatal error:  Uncaught Error: Class "Diglactic\Breadcrumbs\Breadcrumbs" not found in /home/nula/public_html/routes/breadcrumbs.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/breadcrumbs.php on line 6
+[05-Nov-2025 16:38:52 UTC] PHP Fatal error:  Uncaught Error: Class "Diglactic\Breadcrumbs\Breadcrumbs" not found in /home/nula/public_html/routes/breadcrumbs.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/breadcrumbs.php on line 6
+[05-Nov-2025 16:38:53 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/nula/public_html/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/channels.php on line 16
+[05-Nov-2025 16:38:53 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/nula/public_html/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/console.php on line 17
+[05-Nov-2025 16:38:53 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/web.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/web.php on line 73
+[05-Nov-2025 16:38:54 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/api.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/api.php on line 49
+[06-Nov-2025 20:19:13 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/api.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/api.php on line 49
+[06-Nov-2025 20:23:03 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/web.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/web.php on line 73
+[06-Nov-2025 20:27:14 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/nula/public_html/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/console.php on line 17
+[06-Nov-2025 20:45:01 UTC] PHP Fatal error:  Uncaught Error: Class "Diglactic\Breadcrumbs\Breadcrumbs" not found in /home/nula/public_html/routes/breadcrumbs.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/breadcrumbs.php on line 6
+[06-Nov-2025 20:46:04 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/nula/public_html/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/channels.php on line 16
+[06-Nov-2025 21:05:29 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/web.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/web.php on line 73
+[06-Nov-2025 21:06:34 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/api.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/api.php on line 49
+[06-Nov-2025 21:13:02 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/nula/public_html/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/console.php on line 17
+[06-Nov-2025 21:22:30 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/nula/public_html/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/channels.php on line 16
+[06-Nov-2025 21:25:38 UTC] PHP Fatal error:  Uncaught Error: Class "Diglactic\Breadcrumbs\Breadcrumbs" not found in /home/nula/public_html/routes/breadcrumbs.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/breadcrumbs.php on line 6
+[06-Nov-2025 21:40:32 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/nula/public_html/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/console.php on line 17
+[06-Nov-2025 21:41:35 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/api.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/api.php on line 49
+[06-Nov-2025 21:44:43 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nula/public_html/routes/web.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/web.php on line 73
+[06-Nov-2025 21:45:46 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/nula/public_html/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/channels.php on line 16
+[06-Nov-2025 22:06:48 UTC] PHP Fatal error:  Uncaught Error: Class "Diglactic\Breadcrumbs\Breadcrumbs" not found in /home/nula/public_html/routes/breadcrumbs.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/routes/breadcrumbs.php on line 6

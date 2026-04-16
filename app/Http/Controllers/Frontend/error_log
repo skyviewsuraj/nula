@@ -1,0 +1,40 @@
+[07-Nov-2025 04:04:05 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/CheckoutController.php:24
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/CheckoutController.php on line 24
+[07-Nov-2025 10:21:36 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/FrontendPageController.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/FrontendPageController.php on line 9
+[08-Nov-2025 02:40:34 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/ReservationController.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/ReservationController.php on line 18
+[10-Nov-2025 04:54:00 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/RestaurantController.php:23
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/RestaurantController.php on line 23
+[10-Nov-2025 08:48:31 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/AccountController.php:29
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/AccountController.php on line 29
+[10-Nov-2025 11:47:55 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/PrivacyController.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/PrivacyController.php on line 7
+[10-Nov-2025 12:16:00 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/AddressController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/AddressController.php on line 10
+[10-Nov-2025 12:19:17 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/ContactController.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/ContactController.php on line 9
+[10-Nov-2025 12:38:15 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\FrontendController" not found in /home/nula/public_html/app/Http/Controllers/Frontend/SearchController.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/SearchController.php on line 17
+[10-Nov-2025 12:45:37 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/nula/public_html/app/Http/Controllers/Frontend/SocialController.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Frontend/SocialController.php on line 14

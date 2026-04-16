@@ -1,0 +1,12 @@
+[08-Nov-2025 02:07:05 UTC] PHP Fatal error:  Uncaught Error: Interface "Spatie\FlareClient\Contracts\ProvidesFlareContext" not found in /home/nula/public_html/vendor/spatie/laravel-ignition/src/Exceptions/ViewException.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-ignition/src/Exceptions/ViewException.php on line 9
+[08-Nov-2025 15:01:08 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\LaravelIgnition\Exceptions\ViewException" not found in /home/nula/public_html/vendor/spatie/laravel-ignition/src/Exceptions/ViewExceptionWithSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-ignition/src/Exceptions/ViewExceptionWithSolution.php on line 8
+[10-Nov-2025 04:52:27 UTC] PHP Fatal error:  Uncaught Error: Interface "Spatie\ErrorSolutions\Contracts\ProvidesSolution" not found in /home/nula/public_html/vendor/spatie/laravel-ignition/src/Exceptions/InvalidConfig.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-ignition/src/Exceptions/InvalidConfig.php on line 11

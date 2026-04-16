@@ -1,0 +1,18 @@
+[07-Nov-2025 23:07:23 UTC] PHP Warning:  include(/home/nula/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nula/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[07-Nov-2025 23:07:23 UTC] PHP Warning:  include(): Failed opening '/home/nula/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/nula/public_html/vendor/markbaker/complex/examples/complexTest.php on line 5
+[07-Nov-2025 23:07:23 UTC] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/nula/public_html/vendor/markbaker/complex/examples/complexTest.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/markbaker/complex/examples/complexTest.php on line 9
+[09-Nov-2025 17:34:46 UTC] PHP Warning:  include(/home/nula/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nula/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[09-Nov-2025 17:34:46 UTC] PHP Warning:  include(): Failed opening '/home/nula/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/nula/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 5
+[09-Nov-2025 17:34:46 UTC] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/nula/public_html/vendor/markbaker/complex/examples/testFunctions.php:43
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/markbaker/complex/examples/testFunctions.php on line 43
+[09-Nov-2025 17:44:46 UTC] PHP Warning:  include(/home/nula/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nula/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[09-Nov-2025 17:44:46 UTC] PHP Warning:  include(): Failed opening '/home/nula/public_html/vendor/markbaker/complex/examples/../vendor/autoload.php' for inclusion (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/nula/public_html/vendor/markbaker/complex/examples/testOperations.php on line 6
+[09-Nov-2025 17:44:46 UTC] PHP Fatal error:  Uncaught Error: Class "Complex\Complex" not found in /home/nula/public_html/vendor/markbaker/complex/examples/testOperations.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/markbaker/complex/examples/testOperations.php on line 9

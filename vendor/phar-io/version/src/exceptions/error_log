@@ -1,0 +1,20 @@
+[07-Nov-2025 01:52:24 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\Exception" not found in /home/nula/public_html/vendor/phar-io/version/src/exceptions/InvalidPreReleaseSuffixException.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/exceptions/InvalidPreReleaseSuffixException.php on line 4
+[07-Nov-2025 01:56:38 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\Exception" not found in /home/nula/public_html/vendor/phar-io/version/src/exceptions/NoPreReleaseSuffixException.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/exceptions/NoPreReleaseSuffixException.php on line 4
+[07-Nov-2025 18:29:36 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\Exception" not found in /home/nula/public_html/vendor/phar-io/version/src/exceptions/NoBuildMetaDataException.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/exceptions/NoBuildMetaDataException.php on line 4
+[08-Nov-2025 02:19:55 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\Exception" not found in /home/nula/public_html/vendor/phar-io/version/src/exceptions/InvalidVersionException.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/exceptions/InvalidVersionException.php on line 4
+[09-Nov-2025 23:44:03 UTC] PHP Fatal error:  Uncaught Error: Interface "PharIo\Version\Exception" not found in /home/nula/public_html/vendor/phar-io/version/src/exceptions/UnsupportedVersionConstraintException.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phar-io/version/src/exceptions/UnsupportedVersionConstraintException.php on line 12

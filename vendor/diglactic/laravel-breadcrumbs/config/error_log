@@ -1,0 +1,4 @@
+[05-Nov-2025 17:06:10 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function base_path() in /home/nula/public_html/vendor/diglactic/laravel-breadcrumbs/config/breadcrumbs.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/diglactic/laravel-breadcrumbs/config/breadcrumbs.php on line 40

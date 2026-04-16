@@ -1,0 +1,4 @@
+[08-Nov-2025 00:19:01 UTC] PHP Fatal error:  Uncaught Error: Interface "Spatie\ErrorSolutions\Contracts\HasSolutionsForThrowable" not found in /home/nula/public_html/vendor/spatie/error-solutions/src/Solutions/OpenAi/OpenAiSolutionProvider.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/src/Solutions/OpenAi/OpenAiSolutionProvider.php on line 9

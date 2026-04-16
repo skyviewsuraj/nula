@@ -1,0 +1,4 @@
+[11-Nov-2025 00:39:14 UTC] PHP Fatal error:  Uncaught Error: Interface "SebastianBergmann\Invoker\Exception" not found in /home/nula/public_html/vendor/phpunit/php-invoker/src/exceptions/TimeoutException.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/phpunit/php-invoker/src/exceptions/TimeoutException.php on line 14

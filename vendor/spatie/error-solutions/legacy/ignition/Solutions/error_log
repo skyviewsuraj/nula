@@ -1,0 +1,8 @@
+[07-Nov-2025 23:11:07 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\SuggestImportSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/ignition/Solutions/SuggestImportSolution.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/ignition/Solutions/SuggestImportSolution.php on line 9
+[07-Nov-2025 23:15:04 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\SolutionTransformer" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/ignition/Solutions/SolutionTransformer.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/ignition/Solutions/SolutionTransformer.php on line 5

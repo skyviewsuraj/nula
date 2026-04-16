@@ -1,0 +1,12 @@
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $variation in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 49
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $variation in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 52
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $variation in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 55
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $variation in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 70
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $variation in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 73
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $variation in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 76
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $option in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 117
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $option in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 120
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $option in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 134
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $option in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 137
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $menu_item_variation_count in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 182
+[05-Nov-2025 15:26:51 UTC] PHP Warning:  Undefined variable $menu_item_option_count in /home/nula/public_html/resources/views/admin/menu-item/modify.blade.php on line 183

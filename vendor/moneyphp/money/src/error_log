@@ -1,0 +1,1 @@
+[07-Nov-2025 20:07:54 UTC] PHP Fatal error:  Trait "Money\MoneyFactory" not found in /home/nula/public_html/vendor/moneyphp/money/src/Money.php on line 33

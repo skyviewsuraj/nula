@@ -1,0 +1,4 @@
+[06-Nov-2025 07:40:27 UTC] PHP Fatal error:  Uncaught Error: Interface "App\Http\Services\BasePaymentGateway" not found in /home/nula/public_html/app/Http/Services/StripeService.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Services/StripeService.php on line 14

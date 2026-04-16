@@ -1,0 +1,8 @@
+[06-Nov-2025 12:12:02 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/brotzka/laravel-dotenv-editor/src/DotenvEditorServiceProvider.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/brotzka/laravel-dotenv-editor/src/DotenvEditorServiceProvider.php on line 13
+[07-Nov-2025 02:51:36 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Facade" not found in /home/nula/public_html/vendor/brotzka/laravel-dotenv-editor/src/DotenvEditorFacade.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/brotzka/laravel-dotenv-editor/src/DotenvEditorFacade.php on line 13

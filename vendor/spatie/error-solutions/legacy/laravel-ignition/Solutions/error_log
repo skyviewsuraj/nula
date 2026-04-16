@@ -1,0 +1,44 @@
+[07-Nov-2025 10:01:31 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\LivewireDiscoverSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/LivewireDiscoverSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/LivewireDiscoverSolution.php on line 8
+[07-Nov-2025 10:04:57 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\SuggestLivewirePropertyNameSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestLivewirePropertyNameSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestLivewirePropertyNameSolution.php on line 8
+[07-Nov-2025 10:39:16 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\SuggestImportSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestImportSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestImportSolution.php on line 8
+[07-Nov-2025 10:41:26 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\RunMigrationsSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/RunMigrationsSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/RunMigrationsSolution.php on line 8
+[07-Nov-2025 10:58:58 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\GenerateAppKeySolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/GenerateAppKeySolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/GenerateAppKeySolution.php on line 8
+[10-Nov-2025 10:47:33 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\SuggestLivewireMethodNameSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestLivewireMethodNameSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestLivewireMethodNameSolution.php on line 8
+[10-Nov-2025 10:52:51 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\SuggestUsingCorrectDbNameSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestUsingCorrectDbNameSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestUsingCorrectDbNameSolution.php on line 8
+[10-Nov-2025 10:55:59 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\MakeViewVariableOptionalSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/MakeViewVariableOptionalSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/MakeViewVariableOptionalSolution.php on line 8
+[10-Nov-2025 20:52:31 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\SuggestCorrectVariableNameSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestCorrectVariableNameSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestCorrectVariableNameSolution.php on line 8
+[10-Nov-2025 23:40:49 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\SuggestUsingMariadbDatabaseSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestUsingMariadbDatabaseSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/SuggestUsingMariadbDatabaseSolution.php on line 8
+[10-Nov-2025 23:41:45 UTC] PHP Fatal error:  Uncaught Error: Class "Spatie\ErrorSolutions\Solutions\Laravel\UseDefaultValetDbCredentialsSolution" not found in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/UseDefaultValetDbCredentialsSolution.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/error-solutions/legacy/laravel-ignition/Solutions/UseDefaultValetDbCredentialsSolution.php on line 8

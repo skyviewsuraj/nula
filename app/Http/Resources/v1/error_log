@@ -1,0 +1,120 @@
+[07-Nov-2025 10:47:52 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/MeResource.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/MeResource.php on line 14
+[07-Nov-2025 12:04:31 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/PopularRestaurantResource.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/PopularRestaurantResource.php on line 11
+[07-Nov-2025 15:02:58 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/DeliveryboyOrderResource.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/DeliveryboyOrderResource.php on line 14
+[08-Nov-2025 02:22:37 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/RestaurantOrderResource.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/RestaurantOrderResource.php on line 15
+[08-Nov-2025 04:17:38 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/MenuItemVariationResource.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/MenuItemVariationResource.php on line 13
+[08-Nov-2025 04:25:23 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/ThemeResource.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/ThemeResource.php on line 8
+[08-Nov-2025 04:26:27 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/NotificationOrderResource.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/NotificationOrderResource.php on line 10
+[08-Nov-2025 04:27:31 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\ResourceCollection" not found in /home/nula/public_html/app/Http/Resources/v1/OrderResource.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/OrderResource.php on line 14
+[08-Nov-2025 04:30:33 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/TableResource.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/TableResource.php on line 8
+[08-Nov-2025 05:04:04 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/RequestWithdrawResource.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/RequestWithdrawResource.php on line 8
+[08-Nov-2025 15:58:01 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/SettingResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/SettingResource.php on line 7
+[08-Nov-2025 16:02:36 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/CategoryResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/CategoryResource.php on line 7
+[08-Nov-2025 16:03:17 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/MenuItemResource.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/MenuItemResource.php on line 8
+[08-Nov-2025 16:05:20 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/AddressResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/AddressResource.php on line 7
+[08-Nov-2025 16:06:24 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/OrderApiResource.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/OrderApiResource.php on line 15
+[08-Nov-2025 16:07:24 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/RegisterResource.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/RegisterResource.php on line 13
+[08-Nov-2025 16:12:43 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/InvoiceResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/InvoiceResource.php on line 7
+[08-Nov-2025 16:13:47 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/CuisineResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/CuisineResource.php on line 7
+[08-Nov-2025 16:40:54 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/CouponResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/CouponResource.php on line 7
+[08-Nov-2025 16:45:51 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/RatingResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/RatingResource.php on line 7
+[08-Nov-2025 16:51:59 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/BannerResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/BannerResource.php on line 7
+[08-Nov-2025 17:02:22 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/PrivateUserResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/PrivateUserResource.php on line 7
+[08-Nov-2025 17:06:36 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/ReservationResource.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/ReservationResource.php on line 8
+[08-Nov-2025 17:07:38 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/TransactionResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/TransactionResource.php on line 7
+[08-Nov-2025 19:04:01 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/WithdrawResource.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/WithdrawResource.php on line 8
+[08-Nov-2025 19:10:15 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/TimeSlotResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/TimeSlotResource.php on line 7
+[09-Nov-2025 13:54:30 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/UserResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/UserResource.php on line 7
+[10-Nov-2025 04:40:45 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/OrderItemsResource.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/OrderItemsResource.php on line 7
+[10-Nov-2025 04:45:03 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/RestaurantResource.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/RestaurantResource.php on line 11
+[10-Nov-2025 09:04:02 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Resources\Json\JsonResource" not found in /home/nula/public_html/app/Http/Resources/v1/MenuItemOptionResource.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Resources/v1/MenuItemOptionResource.php on line 14

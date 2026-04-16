@@ -1,0 +1,8 @@
+[07-Nov-2025 11:41:06 UTC] PHP Fatal error:  Uncaught Error: Class "League\OAuth1\Client\Signature\Signature" not found in /home/nula/public_html/vendor/league/oauth1-client/src/Signature/HmacSha1Signature.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/league/oauth1-client/src/Signature/HmacSha1Signature.php on line 5
+[08-Nov-2025 00:37:08 UTC] PHP Fatal error:  Uncaught Error: Class "League\OAuth1\Client\Signature\Signature" not found in /home/nula/public_html/vendor/league/oauth1-client/src/Signature/PlainTextSignature.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/league/oauth1-client/src/Signature/PlainTextSignature.php on line 5

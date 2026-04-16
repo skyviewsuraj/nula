@@ -1,0 +1,8 @@
+[05-Nov-2025 15:24:34 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function base_path() in /home/nula/public_html/vendor/dipokhalder/laravel-env-editor/config/dotenveditor.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/dipokhalder/laravel-env-editor/config/dotenveditor.php on line 10
+[06-Nov-2025 04:36:14 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function base_path() in /home/nula/public_html/vendor/dipokhalder/laravel-env-editor/config/enveditor.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/dipokhalder/laravel-env-editor/config/enveditor.php on line 10

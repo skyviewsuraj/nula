@@ -1,0 +1,32 @@
+[06-Nov-2025 07:51:03 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Routing\Controller" not found in /home/nula/public_html/app/Http/Controllers/Controller.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/Controller.php on line 10
+[06-Nov-2025 07:55:58 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/nula/public_html/app/Http/Controllers/WebNotificationController.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/WebNotificationController.php on line 10
+[06-Nov-2025 08:40:24 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/nula/public_html/app/Http/Controllers/FrontendController.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/FrontendController.php on line 5
+[06-Nov-2025 09:21:17 UTC] PHP Fatal error:  Uncaught Error: Class "RachidLaasri\LaravelInstaller\Controllers\EnvironmentController" not found in /home/nula/public_html/app/Http/Controllers/EnvironmentController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/EnvironmentController.php on line 13
+[06-Nov-2025 11:39:51 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/nula/public_html/app/Http/Controllers/BackendController.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/BackendController.php on line 5
+[07-Nov-2025 02:14:35 UTC] PHP Fatal error:  Uncaught Error: Class "RachidLaasri\LaravelInstaller\Controllers\FinalController" not found in /home/nula/public_html/app/Http/Controllers/FinalController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/FinalController.php on line 12
+[07-Nov-2025 04:37:05 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/nula/public_html/app/Http/Controllers/HomeController.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/HomeController.php on line 7
+[07-Nov-2025 09:18:51 UTC] PHP Fatal error:  Uncaught Error: Class "App\Http\Controllers\Controller" not found in /home/nula/public_html/app/Http/Controllers/PurchaseCodeController.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Http/Controllers/PurchaseCodeController.php on line 13

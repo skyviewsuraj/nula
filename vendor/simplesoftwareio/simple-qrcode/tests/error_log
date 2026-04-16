@@ -1,0 +1,8 @@
+[06-Nov-2025 19:31:49 UTC] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/nula/public_html/vendor/simplesoftwareio/simple-qrcode/tests/GeneratorTest.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/simplesoftwareio/simple-qrcode/tests/GeneratorTest.php on line 16
+[06-Nov-2025 19:34:39 UTC] PHP Fatal error:  Uncaught Error: Class "PHPUnit\Framework\TestCase" not found in /home/nula/public_html/vendor/simplesoftwareio/simple-qrcode/tests/ImageMergeTest.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/simplesoftwareio/simple-qrcode/tests/ImageMergeTest.php on line 7

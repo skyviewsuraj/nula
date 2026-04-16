@@ -1,0 +1,4 @@
+[10-Nov-2025 13:08:57 UTC] PHP Fatal error:  Uncaught Error: Class "Egulias\EmailValidator\Parser" not found in /home/nula/public_html/vendor/egulias/email-validator/src/MessageIDParser.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/egulias/email-validator/src/MessageIDParser.php on line 13

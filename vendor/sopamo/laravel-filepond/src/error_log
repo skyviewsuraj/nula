@@ -1,0 +1,4 @@
+[08-Nov-2025 00:28:27 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/sopamo/laravel-filepond/src/LaravelFilepondServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sopamo/laravel-filepond/src/LaravelFilepondServiceProvider.php on line 8

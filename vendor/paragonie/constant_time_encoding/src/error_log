@@ -1,0 +1,16 @@
+[06-Nov-2025 06:27:53 UTC] PHP Fatal error:  Uncaught Error: Class "ParagonIE\ConstantTime\Base64" not found in /home/nula/public_html/vendor/paragonie/constant_time_encoding/src/Base64DotSlash.php:36
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/paragonie/constant_time_encoding/src/Base64DotSlash.php on line 36
+[07-Nov-2025 03:23:23 UTC] PHP Fatal error:  Uncaught Error: Interface "ParagonIE\ConstantTime\EncoderInterface" not found in /home/nula/public_html/vendor/paragonie/constant_time_encoding/src/Base64.php:53
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/paragonie/constant_time_encoding/src/Base64.php on line 53
+[07-Nov-2025 03:26:30 UTC] PHP Fatal error:  Uncaught Error: Interface "ParagonIE\ConstantTime\EncoderInterface" not found in /home/nula/public_html/vendor/paragonie/constant_time_encoding/src/Base32.php:45
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/paragonie/constant_time_encoding/src/Base32.php on line 45
+[09-Nov-2025 17:51:33 UTC] PHP Fatal error:  Uncaught Error: Interface "ParagonIE\ConstantTime\EncoderInterface" not found in /home/nula/public_html/vendor/paragonie/constant_time_encoding/src/Hex.php:44
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/paragonie/constant_time_encoding/src/Hex.php on line 44

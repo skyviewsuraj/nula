@@ -1,0 +1,14 @@
+[05-Nov-2025 19:04:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/laravellux/html/src/HtmlServiceProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/laravellux/html/src/HtmlServiceProvider.php on line 10
+[08-Nov-2025 05:18:25 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Facade" not found in /home/nula/public_html/vendor/laravellux/html/src/FormFacade.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/laravellux/html/src/FormFacade.php on line 10
+[08-Nov-2025 05:22:27 UTC] PHP Fatal error:  Trait "Illuminate\Support\Traits\Macroable" not found in /home/nula/public_html/vendor/laravellux/html/src/FormBuilder.php on line 17
+[10-Nov-2025 03:57:29 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Facade" not found in /home/nula/public_html/vendor/laravellux/html/src/HtmlFacade.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/laravellux/html/src/HtmlFacade.php on line 10
+[10-Nov-2025 03:58:26 UTC] PHP Fatal error:  Trait "Illuminate\Support\Traits\Macroable" not found in /home/nula/public_html/vendor/laravellux/html/src/HtmlBuilder.php on line 11

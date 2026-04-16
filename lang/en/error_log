@@ -1,0 +1,4 @@
+[06-Nov-2025 08:13:10 UTC] PHP Fatal error:  Uncaught Error: Class "App\Enums\OrderTypeStatus" not found in /home/nula/public_html/lang/en/orders_type.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/lang/en/orders_type.php on line 6

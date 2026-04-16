@@ -1,0 +1,5 @@
+[10-Nov-2025 13:13:03 UTC] PHP Fatal error:  Uncaught Error: Class "SebastianBergmann\CodeUnit\CodeUnit" not found in /home/nula/public_html/vendor/sebastian/code-unit/src/InterfaceMethodUnit.php:15
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/sebastian/code-unit/src/InterfaceMethodUnit.php on line 15
+[11-Nov-2025 02:02:58 UTC] PHP Fatal error:  Could not check compatibility between SebastianBergmann\CodeUnit\CodeUnitCollection::getIterator(): SebastianBergmann\CodeUnit\CodeUnitCollectionIterator and IteratorAggregate::getIterator(): Traversable, because class SebastianBergmann\CodeUnit\CodeUnitCollectionIterator is not available in /home/nula/public_html/vendor/sebastian/code-unit/src/CodeUnitCollection.php on line 50

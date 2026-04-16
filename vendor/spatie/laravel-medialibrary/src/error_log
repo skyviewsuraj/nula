@@ -1,0 +1,4 @@
+[07-Nov-2025 02:35:03 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/spatie/laravel-medialibrary/src/MediaLibraryServiceProvider.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-medialibrary/src/MediaLibraryServiceProvider.php on line 16

@@ -1,0 +1,5 @@
+[11-Nov-2025 02:19:26 UTC] PHP Fatal error:  Uncaught Error: Interface "Illuminate\Contracts\Support\Htmlable" not found in /home/nula/public_html/vendor/spatie/laravel-medialibrary/src/MediaCollections/HtmlableMedia.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/spatie/laravel-medialibrary/src/MediaCollections/HtmlableMedia.php on line 11
+[11-Nov-2025 02:22:30 UTC] PHP Fatal error:  Trait "Illuminate\Support\Traits\Macroable" not found in /home/nula/public_html/vendor/spatie/laravel-medialibrary/src/MediaCollections/FileAdder.php on line 26

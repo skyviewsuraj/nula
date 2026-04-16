@@ -1,0 +1,16 @@
+[06-Nov-2025 04:41:27 UTC] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Inflector\LanguageInflectorFactory" not found in /home/nula/public_html/vendor/doctrine/inflector/src/GenericLanguageInflectorFactory.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/doctrine/inflector/src/GenericLanguageInflectorFactory.php on line 11
+[07-Nov-2025 01:16:06 UTC] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Inflector\WordInflector" not found in /home/nula/public_html/vendor/doctrine/inflector/src/CachedWordInflector.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/doctrine/inflector/src/CachedWordInflector.php on line 7
+[07-Nov-2025 01:50:32 UTC] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Inflector\WordInflector" not found in /home/nula/public_html/vendor/doctrine/inflector/src/NoopWordInflector.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/doctrine/inflector/src/NoopWordInflector.php on line 7
+[07-Nov-2025 03:32:41 UTC] PHP Fatal error:  Uncaught Error: Interface "Doctrine\Inflector\WordInflector" not found in /home/nula/public_html/vendor/doctrine/inflector/src/RulesetInflector.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/doctrine/inflector/src/RulesetInflector.php on line 20

@@ -1,0 +1,25 @@
+[07-Nov-2025 04:40:13 UTC] PHP Fatal error:  Uncaught Twilio\Exceptions\ConfigurationException: Credentials are required to create a Client in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php:70
+Stack trace:
+#0 /home/nula/public_html/vendor/twilio/sdk/example/message.php(8): Twilio\Base\BaseClient->__construct('', '')
+#1 {main}
+  thrown in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php on line 70
+[07-Nov-2025 23:40:28 UTC] PHP Fatal error:  Uncaught Twilio\Exceptions\ConfigurationException: Credentials are required to create a Client in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php:70
+Stack trace:
+#0 /home/nula/public_html/vendor/twilio/sdk/example/trunk.php(8): Twilio\Base\BaseClient->__construct('', '')
+#1 {main}
+  thrown in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php on line 70
+[08-Nov-2025 14:35:28 UTC] PHP Fatal error:  Uncaught Twilio\Exceptions\ConfigurationException: Credentials are required to create a Client in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php:70
+Stack trace:
+#0 /home/nula/public_html/vendor/twilio/sdk/example/record.php(8): Twilio\Base\BaseClient->__construct('', '')
+#1 {main}
+  thrown in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php on line 70
+[08-Nov-2025 17:11:46 UTC] PHP Fatal error:  Uncaught Twilio\Exceptions\ConfigurationException: Credentials are required to create a Client in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php:70
+Stack trace:
+#0 /home/nula/public_html/vendor/twilio/sdk/example/call.php(8): Twilio\Base\BaseClient->__construct('', '')
+#1 {main}
+  thrown in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php on line 70
+[10-Nov-2025 07:29:28 UTC] PHP Fatal error:  Uncaught Twilio\Exceptions\ConfigurationException: Credentials are required to create a Client in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php:70
+Stack trace:
+#0 /home/nula/public_html/vendor/twilio/sdk/example/incomingPhoneNumber.php(8): Twilio\Base\BaseClient->__construct('', '')
+#1 {main}
+  thrown in /home/nula/public_html/vendor/twilio/sdk/src/Twilio/Base/BaseClient.php on line 70

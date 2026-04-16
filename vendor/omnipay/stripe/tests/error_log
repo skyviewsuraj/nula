@@ -1,0 +1,12 @@
+[10-Nov-2025 01:16:46 UTC] PHP Fatal error:  Uncaught Error: Class "Omnipay\Tests\GatewayTestCase" not found in /home/nula/public_html/vendor/omnipay/stripe/tests/CheckoutGatewayTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/omnipay/stripe/tests/CheckoutGatewayTest.php on line 10
+[10-Nov-2025 04:40:00 UTC] PHP Fatal error:  Uncaught Error: Class "Omnipay\Tests\GatewayTestCase" not found in /home/nula/public_html/vendor/omnipay/stripe/tests/PaymentIntentsGatewayTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/omnipay/stripe/tests/PaymentIntentsGatewayTest.php on line 10
+[10-Nov-2025 12:46:37 UTC] PHP Fatal error:  Uncaught Error: Class "Omnipay\Tests\GatewayTestCase" not found in /home/nula/public_html/vendor/omnipay/stripe/tests/ChargeGatewayTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/omnipay/stripe/tests/ChargeGatewayTest.php on line 10

@@ -1,0 +1,36 @@
+[06-Nov-2025 02:08:04 UTC] PHP Fatal error:  Uncaught Error: Class "Cviebrock\EloquentSluggable\Tests\TestCase" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/ScopeHelperTests.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/ScopeHelperTests.php on line 13
+[06-Nov-2025 02:11:05 UTC] PHP Fatal error:  Uncaught Error: Class "Cviebrock\EloquentSluggable\Tests\TestCase" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/SoftDeleteTests.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/SoftDeleteTests.php on line 12
+[06-Nov-2025 04:53:46 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/TestServiceProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/TestServiceProvider.php on line 10
+[07-Nov-2025 04:17:09 UTC] PHP Fatal error:  Uncaught Error: Class "Cviebrock\EloquentSluggable\Tests\TestCase" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/OnUpdateTests.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/OnUpdateTests.php on line 11
+[07-Nov-2025 18:56:08 UTC] PHP Fatal error:  Uncaught Error: Class "Cviebrock\EloquentSluggable\Tests\TestCase" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/StaticTests.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/StaticTests.php on line 11
+[08-Nov-2025 01:38:27 UTC] PHP Fatal error:  Uncaught Error: Class "Cviebrock\EloquentSluggable\Tests\TestCase" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/UniqueTests.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/UniqueTests.php on line 13
+[08-Nov-2025 05:21:23 UTC] PHP Fatal error:  Uncaught Error: Class "Cviebrock\EloquentSluggable\Tests\TestCase" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/EventTests.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/EventTests.php on line 13
+[10-Nov-2025 04:12:57 UTC] PHP Fatal error:  Uncaught Error: Class "Cviebrock\EloquentSluggable\Tests\TestCase" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/BaseTests.php:32
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/BaseTests.php on line 32
+[10-Nov-2025 10:19:24 UTC] PHP Fatal error:  Uncaught Error: Class "Orchestra\Testbench\TestCase" not found in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/TestCase.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/cviebrock/eloquent-sluggable/tests/TestCase.php on line 13

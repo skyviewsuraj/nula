@@ -1,0 +1,4 @@
+[05-Nov-2025 18:42:53 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function old() in /home/nula/public_html/resources/views/frontend/restaurant/checkout.blade.php:403
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/resources/views/frontend/restaurant/checkout.blade.php on line 403

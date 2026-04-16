@@ -1,0 +1,8 @@
+[06-Nov-2025 12:14:08 UTC] PHP Fatal error:  Uncaught Error: Class "NotificationChannels\Twilio\TwilioMessage" not found in /home/nula/public_html/vendor/laravel-notification-channels/twilio/src/TwilioCallMessage.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/laravel-notification-channels/twilio/src/TwilioCallMessage.php on line 5
+[07-Nov-2025 02:46:39 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/nula/public_html/vendor/laravel-notification-channels/twilio/src/TwilioProvider.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/laravel-notification-channels/twilio/src/TwilioProvider.php on line 12

@@ -1,0 +1,32 @@
+[05-Nov-2025 18:20:05 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/nula/public_html/app/Notifications/OneTimePasswordSend.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Notifications/OneTimePasswordSend.php on line 11
+[05-Nov-2025 18:20:12 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/nula/public_html/app/Notifications/ConfirmPayment.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Notifications/ConfirmPayment.php on line 11
+[05-Nov-2025 18:25:10 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/nula/public_html/app/Notifications/NewShopOrderCreated.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Notifications/NewShopOrderCreated.php on line 13
+[05-Nov-2025 21:11:11 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/nula/public_html/app/Notifications/OrderReportResponse.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Notifications/OrderReportResponse.php on line 12
+[06-Nov-2025 01:06:50 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/nula/public_html/app/Notifications/ReservationCreated.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Notifications/ReservationCreated.php on line 13
+[06-Nov-2025 01:15:05 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/nula/public_html/app/Notifications/OrderCreated.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Notifications/OrderCreated.php on line 13
+[06-Nov-2025 01:23:44 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/nula/public_html/app/Notifications/OrderUpdated.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Notifications/OrderUpdated.php on line 13
+[06-Nov-2025 03:36:05 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Notifications\Notification" not found in /home/nula/public_html/app/Notifications/ReservationUpdate.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/app/Notifications/ReservationUpdate.php on line 13

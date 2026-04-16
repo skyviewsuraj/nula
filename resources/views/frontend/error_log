@@ -1,0 +1,4 @@
+[05-Nov-2025 18:32:11 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function blank() in /home/nula/public_html/resources/views/frontend/search.blade.php:82
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/resources/views/frontend/search.blade.php on line 82

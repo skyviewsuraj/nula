@@ -1,0 +1,4 @@
+[07-Nov-2025 10:20:35 UTC] PHP Fatal error:  Uncaught Error: Interface "Psr\Container\ContainerExceptionInterface" not found in /home/nula/public_html/vendor/psr/container/src/NotFoundExceptionInterface.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nula/public_html/vendor/psr/container/src/NotFoundExceptionInterface.php on line 8

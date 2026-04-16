@@ -1,0 +1,2 @@
+[05-Nov-2025 14:37:09 UTC] PHP Warning:  Undefined variable $user in /home/nula/public_html/resources/views/admin/bank/edit.blade.php on line 37
+[06-Nov-2025 12:03:56 UTC] PHP Warning:  Undefined variable $user in /home/nula/public_html/resources/views/admin/bank/create.blade.php on line 37
