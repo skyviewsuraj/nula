@@ -90,6 +90,13 @@ class RolePermissionTableSeeder extends Seeder
             $restaurantOwnerPermission[]['name'] = 'banner_delete';
             $restaurantOwnerPermission[]['name'] = 'banner_show';
 
+            // Add vendor_orders permissions for pharmacy, grocery, florist vendors
+            $restaurantOwnerPermission[]['name'] = 'vendor-orders';
+            $restaurantOwnerPermission[]['name'] = 'vendor-orders_show';
+            $restaurantOwnerPermission[]['name'] = 'vendor-orders_create';
+            $restaurantOwnerPermission[]['name'] = 'vendor-orders_edit';
+            $restaurantOwnerPermission[]['name'] = 'vendor-orders_delete';
+
             $permissions                         = Permission::whereIn('name', $restaurantOwnerPermission)->get();
             $role->givePermissionTo($permissions);
         }

@@ -22,6 +22,17 @@ use App\Http\Controllers\BackendController;
 
 class VendorOrderController extends BackendController
 {
+    public function __construct()
+    {
+        parent::__construct();
+        $this->data['siteTitle'] = 'Vendor Orders';
+        $this->middleware('license-activate');
+        $this->middleware(['permission:vendor-orders'])->only('index');
+        $this->middleware(['permission:vendor-orders_create'])->only('create', 'store');
+        $this->middleware(['permission:vendor-orders_edit'])->only('edit', 'update');
+        $this->middleware(['permission:vendor-orders_delete'])->only('destroy');
+        $this->middleware(['permission:vendor-orders_show'])->only('show');
+    }
     /**
      * Display a listing of the resource.
      */
@@ -191,6 +202,9 @@ class VendorOrderController extends BackendController
                 ->editColumn('created_at', function ($order) {
                     return Carbon::parse($order->created_at)->format('d M Y, h:i A');
                 })
+                ->editColumn('business_category', function ($order) {
+                    return (!blank($order->business_category) ? Str::limit($order->business_category, 20) : '');
+                })
                 ->editColumn('order_type', function ($order) {
                     return trans($order->getOrderTypeName);
                 })
@@ -279,7 +293,7 @@ class VendorOrderController extends BackendController
         $order = VendorOrder::findOrFail($id);
         
         $vendorOrderService = app(VendorOrderService::class)->orderUpdate($order->id, $status);
-        
+        // dd($vendorOrderService);
         if ($vendorOrderService->status) {
     
             try {
@@ -308,6 +322,17 @@ class VendorOrderController extends BackendController
             return redirect()->back()->withSuccess('Order successfully updated');
         } else {
             return redirect()->back()->withError($vendorOrderService->message);
+        }
+    }
+
+    public function productReceiveIndex($id, $status)
+    {
+        $productReceive = app(VendorOrderService::class)->productReceive($id, $status);
+
+        if ($productReceive->status) {
+            return redirect(route('admin.vendor-orders.show', $id))->withSuccess('The Data Updated Successfully');
+        } else {
+            return redirect(route('admin.vendor-orders.show', $id))->withError($productReceive->message);
         }
     }
 }

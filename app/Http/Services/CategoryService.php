@@ -19,6 +19,7 @@ class CategoryService
         } else {
             $this->data['tables'] = Category::where('status',CategoryStatus::ACTIVE)->descending()->get();
         }
+
         return $this->data['tables'];
     }
 

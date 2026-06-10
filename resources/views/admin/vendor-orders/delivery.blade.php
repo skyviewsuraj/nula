@@ -4,7 +4,7 @@
 <div class="row">
 	<div class="col-12">
 		<div class="custome-breadcrumb">
-			{{ Breadcrumbs::render('orders/delivery') }}
+			{{ Breadcrumbs::render('vendor-orders/delivery') }}
 		</div>
 	</div>
 	<div class="col-12 ">

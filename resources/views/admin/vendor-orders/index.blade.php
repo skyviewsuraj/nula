@@ -4,7 +4,7 @@
     <div class="row">
         <div class="col-12">
             <div class="custome-breadcrumb">
-                {{ Breadcrumbs::render('orders') }}
+                {{ Breadcrumbs::render('vendor-orders') }}
             </div>
         </div>
         <div class="col-12 mb-9">
@@ -154,12 +154,15 @@
                 <div class="db-table-responsive" id="printTableArea">
                     <table class="db-table stripe" id="maintable" data-url="{{ route('admin.orders.get-vendor-orders') }}"
                         data-status="{{ \App\Enums\OrderStatus::PENDING }}"
-                        data-hidecolumn="{{ auth()->user()->can('orders_show') || auth()->user()->can('orders_edit') || auth()->user()->can('orders_delete') }}">
+                        data-hidecolumn="{{ auth()->user()->can('orders_show') || auth()->user()->can('orders_edit') || auth()->user()->can('orders_delete') }}"
+                        data-user-role="{{ auth()->user()->myrole }}"
+                        data-admin-role="1" data-delivery-role="4">
                         <thead class="db-table-head">
                             <tr class="db-table-head-tr">
                                 <th class="db-table-head-th">{{ __('levels.order_code') }}</th>
                                 <th class="db-table-head-th">{{ __('levels.name') }}</th>
                                 <th class="db-table-head-th">{{ __('levels.date') }}</th>
+                                <th class="db-table-head-th">{{ __('levels.category') }}</th>
                                 <th class="db-table-head-th">{{ __('levels.order_type') }}</th>
                                 <th class="db-table-head-th">{{ __('levels.status') }}</th>
                                 <th class="db-table-head-th">{{ __('levels.total') }}</th>
@@ -181,5 +184,5 @@
     <script src="{{ asset('backend/lib/datatable/js/dataTables.js') }}"></script>
     <script src="{{ asset('backend/lib/datatable/js/dataTables.tailwindcss.js') }}"></script>
     <script src="{{ asset('backend/lib/datatable/js/tailwindcss.js') }}"></script>
-    <script src="{{ asset('js/orders/index.js') }}"></script>
+    <script src="{{ asset('js/vendor_orders/index.js') }}"></script>
 @endpush

@@ -1,9 +1,27 @@
 <header class="db-header">
-    <a href="{{ ((auth()->user()->getrole->name=='Admin')||(auth()->user()->getrole->name=='Delivery Boy'))? route('admin.dashboard.index') : route('home') }}" class="w-32 flex-shrink-0"><img class="w-full" src="{{ themeSetting('site_logo') ? themeSetting('site_logo')->logo : asset('images/seeder/settings/logo.png') }}" alt="logo"></a>
+    @php
+        $user = auth()->user();
+        $role = $user->getrole; 
+        $roleName = $role ? $role->name : 'User';
+        $businessCategory = $user->business_category ?? '';
+        
+        if ($businessCategory == 'Grocery') {
+            $roleName = 'Grocery Owner';
+        } elseif ($businessCategory == 'Pharmacy') {
+            $roleName = 'Pharmacy Owner';
+        } elseif ($businessCategory == 'Florist') {
+            $roleName = 'Florist Owner';
+        }
+        
+        // डैशबोर्ड लिंक के लिए शर्त
+        $isAdminOrDelivery = $role && ($role->name == 'Admin' || $role->name == 'Delivery Boy');
+    @endphp
+    <a href="{{ $isAdminOrDelivery ? route('admin.dashboard.index') : route('home') }}" class="w-32 flex-shrink-0">
+        <img class="w-full" src="{{ themeSetting('site_logo') ? themeSetting('site_logo')->logo : asset('images/seeder/settings/logo.png') }}" alt="logo">
+    </a>
     <div class="flex items-center justify-end w-full gap-2">
         <div class="sub-header flex items-center gap-4 transition xh:justify-between xh:fixed xh:left-0 xh:w-full xh:p-4 xh:border-y xh:border-[#EFF0F6] xh:bg-white">
             <div class="flex items-center justify-between md:justify-center gap-4">
-
                 <div class="language-group dropdown-group relative">
                     @foreach ($backendLanguage as $lang)
                         @if (Session()->has('applocale') and Session()->get('applocale') and setting('locale'))
@@ -34,21 +52,14 @@
             </div>
         </div>
         <button class="fa-solid fa-align-left db-header-nav w-9 h-9 rounded-lg text-primary bg-primary/5"></button>
-        @php
-            $businessCategory = auth()->user()->business_category;
-            $roleName = auth()->user()->getrole->name;
-            if($businessCategory == "Grocery"){
-                $roleName = "Grocery Owner";
-            } elseif($businessCategory == "Pharmacy"){
-                $roleName = "Pharmacy Owner";
-            }elseif($businessCategory == "Florist"){
-                $roleName = "Florist Owner";
-            }
-        @endphp
+        
         <button data-account="#profileSidebar" class="flex items-center gap-1 sm:gap-2">
-            <img class="flex-shrink w-9 h-9 object-cover rounded-lg" src="{{ auth()->user()->image }}" alt="avatar">
-            <h3 class="whitespace-nowrap overflow-hidden text-ellipsis text-sm capitalize text-left leading-[17px]">{{ $roleName }} <b class="block whitespace-nowrap overflow-hidden text-ellipsis font-semibold">{{ __('Hi,') }} {{ auth()->user()->name }}</b></h3>
-            <i class="fa-solid fa-caret-down text-xs"></i>
-        </button>
+        <img class="flex-shrink w-9 h-9 object-cover rounded-lg" src="{{ $user->image }}" alt="avatar">
+        <h3 class="whitespace-nowrap overflow-hidden text-ellipsis text-sm capitalize text-left leading-[17px]">
+            {{ $roleName }} 
+            <b class="block whitespace-nowrap overflow-hidden text-ellipsis font-semibold">{{ __('Hi,') }} {{ $user->name }}</b>
+        </h3>
+        <i class="fa-solid fa-caret-down text-xs"></i>
+    </button>
     </div>
 </header>

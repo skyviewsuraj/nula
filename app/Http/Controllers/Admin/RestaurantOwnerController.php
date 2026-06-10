@@ -96,11 +96,11 @@ class RestaurantOwnerController extends BackendController
             $role  = Role::findOrFail(3);
             // $users = User::role($role->name)->latest()->select();
             $users = User::role($role->name)
-                ->where(function ($q) {
-                    $q->where('business_category', 'Food')
-                    ->orWhereNull('business_category')
-                    ->orWhere('business_category', '');
-                })
+                // ->where(function ($q) {
+                //     $q->where('business_category', 'Food')
+                //     ->orWhereNull('business_category')
+                //     ->orWhere('business_category', '');
+                // })
                 ->latest()
                 ->select();
             // dd($users->get()->toArray(),$role->name);

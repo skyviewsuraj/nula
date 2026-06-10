@@ -169,6 +169,7 @@ return array (
     'order'                                 => 'Order',
     'live_orders'                           => 'Live Orders',
     'orders'                                => 'Orders',
+    'vendor-orders'                         => 'Vendor Orders',
     'dineInOrders'                          => 'Dine In Orders',
     'products'                              => 'Products',
     'request-products'                      => 'Request Products',

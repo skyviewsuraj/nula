@@ -35,7 +35,8 @@ class Order extends Model implements HasMedia
         'long',
         'misc',
         'invoice_id',
-        'order_type'
+        'order_type',
+        'vendor_type', 'vendor_id',
     ];
     protected $casts = [
         'status' => 'int',
@@ -50,7 +51,7 @@ class Order extends Model implements HasMedia
 
     public function items()
     {
-        return $this->hasMany(OrderLineItem::class)->with('menuItem','variation')->with('restaurant');
+        return $this->hasMany(OrderLineItem::class);
     }
 
     public function user()
@@ -151,110 +152,26 @@ class Order extends Model implements HasMedia
     {
         return $this->getFirstMedia('orders');
     }
-    public function scopeOrderowner2($query)
+
+    public function vendor()
     {
-        $user   = auth()->user();
-        $roleID = $user->myrole ?? 0;
-
-        if ($roleID != UserRole::ADMIN) {
-
-            if ($roleID == UserRole::RESTAURANTOWNER) {
-
-                $businessCategory = strtolower($user->business_category);
-
-                switch ($businessCategory) {
-
-                    case 'food':
-                        $id = $user->restaurant->id ?? 0;
-                        $query->where('restaurant_id', $id);
-                        break;
-
-                    case 'florist':
-                        $id = $user->florist->id ?? 0;
-                        $query->where('florist_id', $id);
-                        break;
-
-                    case 'pharmacy':
-                        $id = $user->pharmacy->id ?? 0;
-                        $query->where('pharmacy_id', $id);
-                        break;
-
-                    case 'grocery':
-                        $id = $user->grocery->id ?? 0;
-                        $query->where('grocery_id', $id);
-                        break;
-
-                    default:
-                        // fallback (optional)
-                        $query->where('user_id', $user->id);
-                        break;
-                }
-
-            } elseif ($roleID == UserRole::DELIVERYBOY) {
-
-                $query->where('delivery_boy_id', $user->id);
-
-            } else {
-
-                $query->where('user_id', $user->id);
-            }
-        }
+        return $this->belongsTo(User::class, 'vendor_id');
     }
     public function scopeOrderowner($query)
     {
-        $user   = auth()->user();
+        $user = auth()->user();
         $roleID = $user->myrole ?? 0;
+        // dd($roleID,$user->id);
+        if ($roleID == UserRole::ADMIN) return $query;
 
-        if ($roleID != UserRole::ADMIN) {
-
-            if ($roleID == UserRole::RESTAURANTOWNER) {
-
-                $businessCategory = strtolower($user->business_category);
-
-                $columnMap = [
-                    'food'     => 'restaurant_id',
-                    'florist'  => 'florist_id',
-                    'pharmacy' => 'pharmacy_id',
-                    'grocery'  => 'grocery_id',
-                ];
-
-                $relationMap = [
-                    'food'     => 'restaurant',
-                    'florist'  => 'florist',
-                    'pharmacy' => 'pharmacy',
-                    'grocery'  => 'grocery',
-                ];
-
-                $column   = $columnMap[$businessCategory] ?? 'user_id';
-                $relation = $relationMap[$businessCategory] ?? null;
-                $id = $relation ? ($user->$relation->id ?? 0) : $user->id;
-                // dd($businessCategory,$column,$relation,$id);
-
-                $query->where($column, $id);
-
-            } elseif ($roleID == UserRole::DELIVERYBOY) {
-
-                $query->where('delivery_boy_id', $user->id);
-
-            } else {
-
-                $query->where('user_id', $user->id);
-            }
-        }
-    }
-    public function scopeOrderowner1($query)
-    {
-        $roleID = auth()->user()->myrole ?? 0;
-        if ($roleID != UserRole::ADMIN) {
-            if ($roleID == UserRole::RESTAURANTOWNER) {
-                // dd($roleID,auth()->user()->bussiness_category);
-                $restaurant_id = auth()->user()->restaurant->id ?? 0;
-                $query->where('restaurant_id', $restaurant_id);
-            } else if ($roleID == UserRole::DELIVERYBOY) {
-                $query->where('delivery_boy_id', auth()->id());
-            } else {
-                $query->where('user_id', auth()->id());
-            }
+        if ($roleID == UserRole::RESTAURANTOWNER) {
+            $query->where('vendor_id', $user->id);
+        } 
+        elseif ($roleID == UserRole::DELIVERYBOY) {
+            $query->where('delivery_boy_id', $user->id);
+        } 
+        else { // Customer
+            $query->where('user_id', $user->id);
         }
     }
 
@@ -310,6 +227,36 @@ class Order extends Model implements HasMedia
     public function getGetOrderTypeNameAttribute()
     {
         return trans('orders_type.' . $this->order_type);
+    }
+
+    public function getVendorStoreNameAttribute()
+    {
+        if (!$this->vendor_type || !$this->vendor_id) {
+            return 'N/A';
+        }
+
+        $vendorUser = $this->vendor; // User model
+        // dd($vendorUser,$this->vendor_type);
+        if (!$vendorUser) {
+            return 'N/A';
+        }
+
+        switch ($this->vendor_type) {
+            case 'food':
+                $store = $vendorUser->restaurant;
+                return $store ? $store->name : $vendorUser->name;
+            case 'pharmacy':
+                $store = $vendorUser->pharmacy;
+                return $store ? $store->name : $vendorUser->name;
+            case 'grocery':
+                $store = $vendorUser->grocery;
+                return $store ? $store->name : $vendorUser->name;
+            case 'florist':
+                $store = $vendorUser->florist;
+                return $store ? $store->name : $vendorUser->name;
+            default:
+                return $vendorUser->name;
+        }
     }
 
 }

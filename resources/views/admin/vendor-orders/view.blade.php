@@ -8,7 +8,7 @@
     <div class="row">
         <div class="col-12">
             <div class="custome-breadcrumb">
-                {{ Breadcrumbs::render('orders/view') }}
+                {{ Breadcrumbs::render('vendor-orders/view') }}
             </div>
         </div>
         <div class="col-12">
@@ -99,7 +99,7 @@
                             @elseif (auth()->user()->myRole == App\Enums\UserRole::RESTAURANTOWNER && $order->status == App\Enums\OrderStatus::ACCEPT)
                                 
                                 <div class="relative cursor-pointer">
-                                    <select id="orderStatus" data-id="{{ $order->id }}" data-url="/admin/order/change-status/" class="text-sm cursor-pointer capitalize appearance-none pl-4 pr-10 h-[38px] rounded border border-primary bg-white text-primary">
+                                    <select id="orderStatus" data-id="{{ $order->id }}" data-url="/admin/vendor-order/change-status/" class="text-sm cursor-pointer capitalize appearance-none pl-4 pr-10 h-[38px] rounded border border-primary bg-white text-primary">
                                         <option value="">{{ trans('order_status.' . $order->status) }}</option>
                                         <option value="{{ App\Enums\OrderStatus::PROCESS }}">{{ __('order.process') }}</option>
                                     </select>
@@ -109,7 +109,7 @@
                             @elseif ( (auth()->user()->myRole == App\Enums\UserRole::DELIVERYBOY && $order->status == App\Enums\OrderStatus::ON_THE_WAY) || ( auth()->user()->myRole == App\Enums\UserRole::RESTAURANTOWNER && $order->order_type == App\Enums\OrderTypeStatus::PICKUP && $order->status == App\Enums\OrderStatus::PROCESS) )
 
                                 <div class="relative cursor-pointer">
-                                    <select id="orderStatus" data-id="{{ $order->id }}" data-url="/admin/order/change-status/" class="text-sm cursor-pointer capitalize appearance-none pl-4 pr-10 h-[38px] rounded border border-primary bg-white text-primary">
+                                    <select id="orderStatus" data-id="{{ $order->id }}" data-url="/admin/vendor-order/change-status/" class="text-sm cursor-pointer capitalize appearance-none pl-4 pr-10 h-[38px] rounded border border-primary bg-white text-primary">
                                         <option value="">{{ trans('order_status.' . $order->status) }}</option>
                                         <option value="{{ App\Enums\OrderStatus::COMPLETED }}">{{ __('order.completed') }}</option>
                                     </select>
@@ -119,7 +119,7 @@
                             @elseif (auth()->user()->myRole == App\Enums\UserRole::DELIVERYBOY && $order->status == App\Enums\OrderStatus::PROCESS)
 
                                 <div class="relative cursor-pointer">
-                                    <select id="orderStatus" data-id="{{ $order->id }}" data-url="/admin/orders/product-receive/" class="text-sm cursor-pointer capitalize appearance-none pl-4 pr-10 h-[38px] rounded border border-primary bg-white text-primary">
+                                    <select id="orderStatus" data-id="{{ $order->id }}" data-url="/admin/vendor-orders/product-receive/" class="text-sm cursor-pointer capitalize appearance-none pl-4 pr-10 h-[38px] rounded border border-primary bg-white text-primary">
                                         <option value="">{{ trans('order_status.' . $order->status) }}</option>
                                         <option value="10">{{ __('order.not_receive') }}</option>
                                         <option value="5">{{ __('order.receive') }}</option>

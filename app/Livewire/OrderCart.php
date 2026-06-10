@@ -37,16 +37,31 @@ class OrderCart extends Component
     public bool $isActive = false;
     public bool $isActiveCheckout = true;
 
-    protected $listeners = ['addCart'];
+    protected $listeners = ['addCart', 'addProductToCart'];
 
-    public function mount()
+    public function mount($restaurant = null)
     {
-        $restaurant  = Restaurant::find(session()->get('session_cart_restaurant_id'));
-        if (isset($restaurant)) {
-            if ($restaurant->pickup_status == DeliveryStatus::ENABLE && $restaurant->delivery_status == DeliveryStatus::DISABLE) {
+        // Store the passed vendor/restaurant object
+        $this->restaurant = $restaurant;
+        
+        // If the passed object is not a Restaurant model (e.g., Pharmacy), we still keep it for compatibility
+        // But we need to fetch delivery/pickup settings from the actual restaurant if it's a food vendor.
+        // For other vendors, we might set default delivery options.
+        
+        // Original logic expects a Restaurant model. If the passed object is not a Restaurant,
+        // we should still try to get a valid restaurant from session (if any) for delivery/pickup calculation.
+        $restaurantModel = null;
+        if ($this->restaurant && method_exists($this->restaurant, 'pickup_status')) {
+            $restaurantModel = $this->restaurant;
+        } else {
+            $restaurantModel = Restaurant::find(session()->get('session_cart_restaurant_id'));
+        }
+        
+        if ($restaurantModel) {
+            if ($restaurantModel->pickup_status == DeliveryStatus::ENABLE && $restaurantModel->delivery_status == DeliveryStatus::DISABLE) {
                 $this->delivery_charge = 0;
                 $this->delivery_type = true;
-            } elseif ($restaurant->pickup_status == DeliveryStatus::DISABLE && $restaurant->delivery_status == DeliveryStatus::DISABLE) {
+            } elseif ($restaurantModel->pickup_status == DeliveryStatus::DISABLE && $restaurantModel->delivery_status == DeliveryStatus::DISABLE) {
                 $this->isActiveCheckout = false;
             }
         }
@@ -72,22 +87,114 @@ class OrderCart extends Component
 
     public function addCart($item)
     {
+        // Get current cart and ensure structure
+        $cart = session()->get('cart', []);
+        if (!is_array($cart)) $cart = [];
+        if (!isset($cart['items'])) $cart['items'] = [];
+
+        // Vendor validation
+        $currentVendorId = session()->get('session_cart_vendor_id');
+        $newVendorId = $this->restaurant->user_id ?? $this->restaurant->id;
+        $newVendorType = $this->getVendorType();
+
+        if (!empty($cart['items']) && $currentVendorId != $newVendorId) {
+            // Clear cart
+            session()->forget('cart');
+            session()->forget('session_cart_vendor_id');
+            session()->forget('session_cart_vendor_type');
+            $cart = ['items' => []];
+            $this->carts = $cart;
+            $this->totalCartAmount();
+            $this->dispatch('notify', 'Cart cleared because you switched vendor.', 'warning');
+        }
+
         $status = true;
-        if (!blank($this->carts) && count($this->carts['items']) != 0) {
-            foreach ($this->carts['items'] as $key => $cart) {
-                if ($item['id'] == $this->carts['items'][$key]['id'] && $item['variationID'] == $this->carts['items'][$key]['variationID']) {
-                    $this->carts['items'][$key]['qty'] += $item['qty'];
+        if (!empty($cart['items'])) {
+            foreach ($cart['items'] as $key => $existingItem) {
+                if (isset($item['variationID']) && $item['id'] == $existingItem['id'] && $item['variationID'] == ($existingItem['variationID'] ?? null)) {
+                    $cart['items'][$key]['qty'] += $item['qty'];
                     $status = false;
-                } elseif ($item['id'] == $this->carts['items'][$key]['id']) {
-                    $this->carts['items'][$key]['qty'] += $item['qty'];
+                } elseif ($item['id'] == $existingItem['id']) {
+                    $cart['items'][$key]['qty'] += $item['qty'];
                     $status = false;
                 }
             }
         }
         if ($status) {
-            $this->carts['items'][] = $item;
+            $cart['items'][] = $item;
         }
 
+        // Store vendor info
+        session()->put('cart', $cart);
+        session()->put('session_cart_vendor_id', $newVendorId);
+        session()->put('session_cart_vendor_type', $newVendorType);
+        session()->put('session_cart_restaurant_id', $newVendorId);
+
+        $this->carts = $cart;
+        $this->totalCartAmount();
+    }
+
+    public function addProductToCart($productData)
+    {
+        // 1. Get current cart or initialize empty cart structure
+        $cart = session()->get('cart', []);
+        if (!is_array($cart)) {
+            $cart = [];
+        }
+        if (!isset($cart['items']) || !is_array($cart['items'])) {
+            $cart['items'] = [];
+        }
+
+        // 2. Vendor validation: check if cart already has items from a different vendor
+        $currentVendorId = session()->get('session_cart_vendor_id');
+        $newVendorId = $this->restaurant->user_id ?? $this->restaurant->id;
+        $newVendorType = $this->getVendorType();
+        if (!empty($cart['items']) && $currentVendorId != $newVendorId) {
+            // Cart already has items from another vendor – ask user to clear or automatically clear
+            // For better UX, we can clear the cart automatically and proceed
+            session()->forget('cart');
+            session()->forget('session_cart_vendor_id');
+            session()->forget('session_cart_vendor_type');
+            $cart = ['items' => []];
+            $this->carts = $cart;
+            $this->totalCartAmount(); // reset
+            // Optionally dispatch a notification
+            $this->dispatch('notify', 'Cart cleared because you switched vendor.', 'warning');
+        }
+
+        // 3. Check if product already exists in cart
+        foreach ($cart['items'] as $key => $cartItem) {
+            if (isset($cartItem['item_type']) && $cartItem['item_type'] == 'product' && $cartItem['item_id'] == $productData['id']) {
+                // Increase quantity
+                $cart['items'][$key]['qty'] += $productData['qty'];
+                $cart['items'][$key]['totalPrice'] = $cart['items'][$key]['price'] * $cart['items'][$key]['qty'];
+                session()->put('cart', $cart);
+                $this->carts = $cart;
+                $this->totalCartAmount();
+                return;
+            }
+        }
+
+        // 4. Add new product item
+        $newItem = [
+            'id'          => $productData['id'],
+            'item_type'   => 'product',
+            'item_id'     => $productData['id'],
+            'name'        => $productData['name'],
+            'qty'         => $productData['qty'],
+            'price'       => $productData['price'],
+            'totalPrice'  => $productData['price'] * $productData['qty'],
+        ];
+        $cart['items'][] = $newItem;
+
+        // 5. Store vendor info in session
+        session()->put('cart', $cart);
+        session()->put('session_cart_vendor_id', $newVendorId);
+        session()->put('session_cart_vendor_type', $newVendorType);
+        // For backward compatibility (restaurant views expect session_cart_restaurant_id)
+        session()->put('session_cart_restaurant_id', $newVendorId);
+
+        $this->carts = $cart;
         $this->totalCartAmount();
     }
 
@@ -97,12 +204,14 @@ class OrderCart extends Component
             $this->totalCartAmount();
         }
     }
+
     public function addItemQty($id)
     {
         $this->carts['items'][$id]['qty']++;
         $this->addCoupon();
         $this->totalCartAmount();
     }
+
     public function removeItemQty($id)
     {
         if (!blank($this->carts['items'])) {
@@ -115,19 +224,19 @@ class OrderCart extends Component
         $this->totalCartAmount();
     }
 
-
     public function totalCartAmount()
     {
         $this->totalItem = 0;
         $this->totalAmount = 0;
         $this->totalQty = 0;
         $this->subTotalAmount = 0;
-        if (!blank($this->carts['items'])) {
-            foreach ($this->carts['items'] as $key => $cart) {
+        $items = $this->carts['items'] ?? [];
+        if (!blank($items)) {
+            foreach ($items as $key => $cart) {
                 $this->totalItem += 1;
                 $this->totalQty += $cart['qty'];
                 $this->totalAmount += $cart['price'] * $cart['qty'];
-                $this->carts['items'][$key]['totalPrice'] =  $cart['price'] * $cart['qty'];
+                $this->carts['items'][$key]['totalPrice'] = $cart['price'] * $cart['qty'];
                 $this->delivery_charge = setting('basic_delivery_charge');
             }
 
@@ -138,14 +247,11 @@ class OrderCart extends Component
             $this->carts['couponID'] = $this->couponID;
             $this->subTotalAmount = $this->totalAmount;
             $this->carts['subTotalAmount'] = $this->totalAmount;
-            $this->totalAmount  = $this->totalAmount - $this->discountAmount;
+            $this->totalAmount = $this->totalAmount - $this->discountAmount;
             $this->carts['totalQty'] = $this->totalQty;
-
             $this->carts['totalPayAmount'] = $this->totalAmount + $this->delivery_charge;
             $this->carts['totalAmount'] = $this->totalAmount;
             $this->carts['delivery_charge'] = $this->delivery_charge;
-
-
             $this->carts['min_order'] = $this->min_order;
             $this->carts['max_order'] = $this->max_order;
             $this->carts['coupon_amount'] = $this->discountAmount;
@@ -171,7 +277,6 @@ class OrderCart extends Component
         }
 
         $this->dispatch('showCartQty', ['qty' => $this->totalQty]);
-
         session()->put('cart', $this->carts);
         $this->carts = session()->get('cart');
     }
@@ -182,8 +287,6 @@ class OrderCart extends Component
         session()->put('cart', $this->carts);
         $this->totalCartAmount();
     }
-
-
 
     public function addCoupon()
     {
@@ -264,5 +367,14 @@ class OrderCart extends Component
 
         $this->discountAmount = (float) $discount;
         $this->totalCartAmount();
+    }
+
+    private function getVendorType()
+    {
+        if ($this->restaurant instanceof \App\Models\Restaurant) return 'restaurant';
+        if ($this->restaurant instanceof \App\Models\Pharmacy) return 'pharmacy';
+        if ($this->restaurant instanceof \App\Models\Grocery) return 'grocery';
+        if ($this->restaurant instanceof \App\Models\Florist) return 'florist';
+        return 'restaurant';
     }
 }

@@ -10,7 +10,7 @@ class Product extends Model
 {
     use HasFactory,SoftDeletes;
     
-    protected $hidden    = ['deleted_at', 'created_at', 'updated_at'];
+    protected $hidden    = ['deleted_at', 'created_at', 'updated_at', 'counter'];
     
     protected $casts = [
         'product_img' => 'array'
@@ -40,5 +40,9 @@ class Product extends Model
         return array_map(function ($img) {
             return asset($img);
         }, $images);
+    }
+    public function getAllImagesAttribute()
+    {
+        return $this->product_img; 
     }
 }

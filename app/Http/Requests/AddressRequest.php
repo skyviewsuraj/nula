@@ -26,6 +26,7 @@ class AddressRequest extends FormRequest
      */
     public function rules()
     {
+        // dd(request()->all());
         return [
             'label'       => ['required', 'numeric'],
             'label_name'  => ['nullable', 'string'],
@@ -38,6 +39,7 @@ class AddressRequest extends FormRequest
 
     public function withValidator($validator)
     {
+        // dd($validator);
         $validator->after(function ($validator) {
             if ($this->uniqueOtherLabel()) {
                 $validator->errors()->add('label_name', 'This Label is already created!');
@@ -51,6 +53,7 @@ class AddressRequest extends FormRequest
 
     private function uniqueOtherLabel()
     {
+        // dd(request('label') == AddressType::OTHER);
         if (request('label') == AddressType::OTHER) {
             $address = Address::where(['user_id' => auth()->user()->id, 'label_name' => request('label_name')])->first();
             if ($address && $address->id != request('id')) {

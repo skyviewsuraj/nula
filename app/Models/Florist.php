@@ -146,4 +146,9 @@ class Florist extends BaseModel implements HasMedia
             return '<span class="db-table-badge text-red-600 bg-red-100">' . trans('statuses.' . Status::INACTIVE) . '</span>';
         }
     }
+    public function avgRating($id = null)
+    {
+        // Implement rating logic – if you have rating tables for these vendors
+        return 0; // temporary
+    }
 }

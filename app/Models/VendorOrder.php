@@ -105,4 +105,26 @@ class VendorOrder extends Model
     {
         return trans('orders_type.' . $this->order_type);
     }
+
+    private function onModelCreated()
+    {
+        $invoice_id = Str::uuid();
+
+        $invoice               = new Invoice;
+        $invoice->id           = $invoice_id;
+        $invoice->meta         = ['vendor_order_id' => $this->id, 'amount' => $this->total, 'user_id' => $this->user_id];
+        $invoice->creator_type = User::class;
+        $invoice->editor_type  = User::class;
+        $invoice->creator_id   = 1;
+        $invoice->editor_id    = 1;
+        $invoice->save();
+
+        $this->invoice_id = $invoice_id;
+        $this->save();
+    }
+
+    public function invoice()
+    {
+        return $this->belongsTo(Invoice::class, 'invoice_id');
+    }
 }

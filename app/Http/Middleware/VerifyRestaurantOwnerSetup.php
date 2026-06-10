@@ -17,98 +17,81 @@ class VerifyRestaurantOwnerSetup
             return $next($request);
         }
 
-        $excludedRouteNames = [
-            'admin.restaurants.create',
-            'admin.restaurants.store',
-            'admin.restaurants.edit',
-            'admin.restaurants.update',
-            'admin.restaurants.index',
-            'admin.restaurant.restaurant-store',
-            
-            'admin.index.grocery',
-            'admin.add.grocery',
-            'admin.store.grocery',
-            'admin.edit.grocery',
-            'admin.update.grocery',
-            'admin.change.status.grocery',
-            
-            'admin.index.pharmacy',
-            'admin.add.pharmacy',
-            'admin.store.pharmacy',
-            'admin.edit.pharmacy',
-            'admin.update.pharmacy',
-            'admin.change.status.pharmacy',
-
-            'admin.florists.index',
-            'admin.florists.create',
-            'admin.florists.store',
-            'admin.florists.edit',
-            'admin.florists.update',
-            
-            // 'admin.products.index',
-            // 'admin.products.create',
-            // 'admin.products.store',
-            // 'admin.products.edit',
-            // 'admin.products.update',
-            // 'admin.change.status.products',
-        ];
-
-        $routeName = $request->route() ? $request->route()->getName() : null;
-        // dd($routeName);
-
-        if ($routeName && in_array($routeName, $excludedRouteNames, true)) {
-            return $next($request);
-        }
-        // dd(auth()->user()->business_category);
-        // if ($user->myrole == UserRole::RESTAURANTOWNER) {
-        //     $restaurant = $user->restaurant ?? null;
-        //     // if((auth()->user()->business_category !='') && (auth()->user()->business_category !='Food'))
-        //     // {
-        //     //     return $next($request);
-        //     // }
-        //     if (! $restaurant || ! ($restaurant->id ?? null)) {
-        //         return redirect()->route('admin.restaurants.index')->withError('Please complete the restaurant information first');
-        //     }
-        // }
-
         if ($user->myrole == UserRole::RESTAURANTOWNER) {
 
-            $businessCategory = strtolower($user->business_category);
-            $routes = [
-                'food'     => 'admin.restaurants.index',
-                'florist'  => 'admin.florists.index',
-                'pharmacy' => 'admin.pharmacies.index',
-                'grocery'  => 'admin.groceries.index',
+            $businessCategory = strtolower(trim($user->business_category ?? ''));
+
+            if (empty($businessCategory)) {
+                $businessCategory = 'food';
+            }
+
+            $config = [
+                'food' => [
+                    'relation' => 'restaurant',
+                    'route'    => 'admin.restaurants.index',
+                    'allowed'  => [
+                        'admin.restaurants.*',
+                        'admin.restaurant.*',
+                    ],
+                    'message'  => 'Please complete your restaurant information first'
+                ],
+                'florist' => [
+                    'relation' => 'florist',
+                    'route'    => 'admin.florists.index',
+                    'allowed'  => [
+                        'admin.florists.*'
+                    ],
+                    'message'  => 'Please complete your florist information first'
+                ],
+                'pharmacy' => [
+                    'relation' => 'pharmacy',
+                    'route'    => 'admin.pharmacies.index',
+                    'allowed'  => [
+                        'admin.pharmacies.*'
+                    ],
+                    'message'  => 'Please complete your pharmacy information first'
+                ],
+                'grocery' => [
+                    'relation' => 'grocery',
+                    'route'    => 'admin.groceries.index',
+                    'allowed'  => [
+                        'admin.groceries.*'
+                    ],
+                    'message'  => 'Please complete your grocery information first'
+                ],
             ];
 
-            $messages = [
-                'food'     => 'Please complete your restaurant information first',
-                'florist'  => 'Please complete your florist information first',
-                'pharmacy' => 'Please complete your pharmacy information first',
-                'grocery'  => 'Please complete your grocery information first',
-            ];
+            $current = $config[$businessCategory] ?? $config['food'];
 
-            
-            $relationMap = [
-                'food'     => 'restaurant',
-                'florist'  => 'florist',
-                'pharmacy' => 'pharmacy',
-                'grocery'  => 'grocery',
-            ];
-            // dd($businessCategory,$routes,$messages,$relationMap[$businessCategory] ?? null);
+            $relationName = $current['relation'];
+            $businessData = $user->$relationName ?? null;
 
-            $relationName = $relationMap[$businessCategory] ?? null;
-            $route        = $routes[$businessCategory] ?? 'admin.restaurants.index';
-            $message      = $messages[$businessCategory] ?? 'Please complete your business setup first';
-            // dd($relationName,$route,$message);
-
-            $businessData = $relationName ? $user->$relationName : null;
-            // dd($businessData,$relationName);
             if (! $businessData || ! ($businessData->id ?? null)) {
-                return redirect()->route($route)->withError($message);
+
+                $allowedRoutes = $current['allowed'] ?? [];
+
+                // safety: force array
+                if (!is_array($allowedRoutes)) {
+                    $allowedRoutes = [$allowedRoutes];
+                }
+
+                $hasAccess = false;
+
+                foreach ($allowedRoutes as $routePattern) {
+                    if ($request->routeIs($routePattern)) {
+                        $hasAccess = true;
+                        break;
+                    }
+                }
+
+                if (! $hasAccess) {
+                    return redirect()
+                        ->route($current['route'])
+                        ->with('error', $current['message']);
+                }
             }
         }
-    
+
         return $next($request);
     }
 }

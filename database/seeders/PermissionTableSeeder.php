@@ -566,6 +566,9 @@ class PermissionTableSeeder extends Seeder
         $permissionArray[$i]['name']       = 'expense_show';
         $permissionArray[$i]['guard_name'] = 'web';
 
+        $i++;
+        $permissionArray[$i]['name']       = 'vendor-order-notification';
+        $permissionArray[$i]['guard_name'] = 'web';
         Permission::insert($permissionArray);
     }
 }

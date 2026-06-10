@@ -10,10 +10,8 @@ use App\Notifications\OrderUpdated;
 use Illuminate\Support\Facades\Log;
 use GuzzleHttp\Exception\RequestException;
 
-
 class PushNotificationService
 {
-
     public function sendPushNotification($notification, $topicName = null)
     {
         try {
@@ -53,6 +51,7 @@ class PushNotificationService
 
                 $messageData['token'] = $webToken;
                 $message = ['message' => $messageData];
+                return $this->sendRequest($url, $headers, $message);
             } else {
                 $webTokens = User::whereNotNull('web_token')
                     ->pluck('web_token')
@@ -62,47 +61,41 @@ class PushNotificationService
                     throw new \Exception('No web tokens found for sending notifications.');
                 }
 
+                $results = [];
                 foreach ($webTokens as $webToken) {
                     $messageData['token'] = $webToken;
                     $message = ['message' => $messageData];
-
-                    $result = $this->sendRequest($url, $headers, $message);
-                    if ($result === false) {
-                        throw new \Exception('Failed to send notification to token: ' . $webToken);
-                    }
+                    $results[] = $this->sendRequest($url, $headers, $message);
                 }
+                return $results;
             }
-            return $this->sendRequest($url, $headers, $message);
         } catch (\Exception $exception) {
             Log::error('Failed to send notification: ' . $exception->getMessage());
+            return false;
         }
     }
 
     private function sendRequest($url, $headers, $message)
     {
         $ch = curl_init();
-
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
-
         $result = curl_exec($ch);
         curl_close($ch);
-
         return $result ?: false;
     }
 
-
+    // -------------------------------------------------------------------
+    // FCM Subscribe/Unsubscribe (unchanged)
+    // -------------------------------------------------------------------
     public function fcmSubscribe($request)
     {
-
         $deviceToken = $request->device_token;
         $topic = env('FCM_TOPIC') . '_' . str_replace(['@', '.', '+'], ['_', '_', ''], $request->topic);
-
-
         $headers = array(
             'Authorization: key=' . env('FCM_SECRET_KEY'),
             'Content-Type: application/json'
@@ -128,17 +121,14 @@ class PushNotificationService
         }
     }
 
-
     public function fcmGlobalSubscribe($request)
     {
         $deviceToken = $request->device_token;
         $topic = env('FCM_TOPIC');
-
         $headers = array(
             'Authorization: key=' . env('FCM_SECRET_KEY'),
             'Content-Type: application/json'
         );
-
         try {
             $ch = curl_init();
             curl_setopt($ch, CURLOPT_URL, "https://iid.googleapis.com/iid/v1/$deviceToken/rel/topics/$topic");
@@ -159,21 +149,17 @@ class PushNotificationService
         }
     }
 
-
     public function fcmUnsubscribe($request)
     {
         $request->validate([
             'device_token' => 'required',
             'topic' => 'nullable',
         ]);
-
         $deviceToken = $request->token;
-
         $headers = array(
             'Authorization: key=' . env('FCM_SECRET_KEY'),
             'Content-Type: application/json'
         );
-
         try {
             $ch = curl_init();
             curl_setopt($ch, CURLOPT_URL, "https://iid.googleapis.com/v1/web/iid/$deviceToken");
@@ -181,7 +167,6 @@ class PushNotificationService
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             $result = curl_exec($ch);
-
             return response()->json([
                 'status' => 200,
                 'message' => 'Unsubscribed',
@@ -194,57 +179,60 @@ class PushNotificationService
         }
     }
 
+    // -------------------------------------------------------------------
+    // WEB NOTIFICATIONS (unified)
+    // -------------------------------------------------------------------
     public function sendWebNotification($order)
     {
+        $vendorName = $this->getVendorName($order);
         $url = 'https://fcm.googleapis.com/v1/projects/' . setting('projectId') . '/messages:send';
-        $FcmWabToken = User::where(['id' => auth()->user()->id])->whereNotNull('web_token')->pluck('web_token')->toArray();
+        $FcmWebToken = User::where(['id' => auth()->user()->id])->whereNotNull('web_token')->pluck('web_token')->toArray();
+        if (empty($FcmWebToken)) {
+            Log::error('No web token for current user');
+            return false;
+        }
         $message = [
             "message" => [
-                'token' => $FcmWabToken[0],
+                'token' => $FcmWebToken[0],
                 "notification" => [
-                    "body" => 'A new order has been placed at ' . ucfirst($order->restaurant->name) . ' The order amount is ' . $order->total,
+                    "body" => "A new order has been placed at {$vendorName}. The order amount is " . $order->total,
                     "title" => "New Order #" . $order->id,
-                    'sound'     => 'default', // Optional
-                    'icon'      => public_path('images/fav.png'),
+                    'sound' => 'default',
+                    'icon' => public_path('images/fav.png'),
                 ]
             ]
         ];
-
         $encodedData = json_encode($message);
         $headers = [
             'Authorization: Bearer ' . $this->getAccessToken(),
             'Content-Type: application/json'
         ];
-
-
         $ch = curl_init();
-
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         curl_setopt($ch, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-        // Disabling SSL Certificate support temporarly
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $encodedData);
-        // Execute post
         $result = curl_exec($ch);
         if ($result === FALSE) {
-            die('Curl failed: ' . curl_error($ch));
+            Log::error('Curl failed: ' . curl_error($ch));
+            return false;
         }
-        // Close connection
         curl_close($ch);
-        // FCM response
         return true;
     }
 
-    public  function NotificationReservationRestaurant($reservation, $user, $type)
+    // -------------------------------------------------------------------
+    // RESERVATION NOTIFICATIONS (unchanged - they already use restaurant name)
+    // -------------------------------------------------------------------
+    public function NotificationReservationRestaurant($reservation, $user, $type)
     {
         try {
-
             $FcmWabToken = User::where(['id' => $user->id])->whereNotNull('web_token')->pluck('web_token')->toArray();
-
+            if (empty($FcmWabToken)) return;
             $message = [
                 "message" => [
                     "token" => $FcmWabToken[0],
@@ -254,16 +242,12 @@ class PushNotificationService
                     ]
                 ]
             ];
-
             $url = 'https://fcm.googleapis.com/v1/projects/' . setting('projectId') . '/messages:send';
-
             $headers = [
                 'Authorization: Bearer ' . $this->getAccessToken(),
                 'Content-Type: application/json'
             ];
-
             $ch = curl_init();
-
             curl_setopt($ch, CURLOPT_URL, $url);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
@@ -271,40 +255,33 @@ class PushNotificationService
             curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
             $result = curl_exec($ch);
-            if ($result === FALSE) {
-                die('Curl failed: ' . curl_error($ch));
-            }
             curl_close($ch);
             return $result;
         } catch (\Exception $exception) {
+            Log::error("FCM Error: " . $exception->getMessage());
         }
     }
 
-    public  function NotificationReservationCustomer($reservation, $user, $type)
+    public function NotificationReservationCustomer($reservation, $user, $type)
     {
         try {
-
             $FcmWabToken = User::where(['id' => $user->id])->whereNotNull('web_token')->pluck('web_token')->toArray();
-
+            if (empty($FcmWabToken)) return;
             $message = [
                 "message" => [
                     "token" => $FcmWabToken[0],
                     "notification" => [
                         'title' => 'Hello ' . $user->name,
-                        'body'  => "Reservation  #" . $reservation->id . " has been created By " . $reservation->restaurant->name,
+                        'body'  => "Reservation #" . $reservation->id . " has been created By " . $reservation->restaurant->name,
                     ]
                 ]
             ];
-
             $url = 'https://fcm.googleapis.com/v1/projects/' . setting('projectId') . '/messages:send';
-
             $headers = [
                 'Authorization: Bearer ' . $this->getAccessToken(),
                 'Content-Type: application/json'
             ];
-
             $ch = curl_init();
-
             curl_setopt($ch, CURLOPT_URL, $url);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
@@ -312,38 +289,37 @@ class PushNotificationService
             curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
             $result = curl_exec($ch);
-            if ($result === FALSE) {
-                die('Curl failed: ' . curl_error($ch));
-            }
             curl_close($ch);
             return $result;
         } catch (\Exception $exception) {
+            Log::error("FCM Error: " . $exception->getMessage());
         }
     }
 
-    public  function NotificationForRestaurant($order, $user, $type)
+    // -------------------------------------------------------------------
+    // VENDOR NOTIFICATION (unified replacement for NotificationForRestaurant)
+    // -------------------------------------------------------------------
+    public function NotificationForVendor($order, $user, $type)
     {
         try {
+            $vendorName = $this->getVendorName($order);
             $FcmWabToken = User::where(['id' => $user->id])->whereNotNull('web_token')->pluck('web_token')->toArray();
+            if (empty($FcmWabToken)) return;
             $message = [
                 "message" => [
                     "token" => $FcmWabToken[0],
                     "notification" => [
                         'title' => 'Hello ' . $user->name,
-                        'body'  => "A new order #" . $order->id . " has been created by " . $order->user->name,
+                        'body'  => "A new order #" . $order->id . " has been created by " . $order->user->name . " on your {$vendorName} store.",
                     ]
                 ]
             ];
-
             $url = 'https://fcm.googleapis.com/v1/projects/' . setting('projectId') . '/messages:send';
-
             $headers = [
                 'Authorization: Bearer ' . $this->getAccessToken(),
                 'Content-Type: application/json'
             ];
-
             $ch = curl_init();
-
             curl_setopt($ch, CURLOPT_URL, $url);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
@@ -352,7 +328,7 @@ class PushNotificationService
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
             $result = curl_exec($ch);
             if ($result === FALSE) {
-                die('Curl failed: ' . curl_error($ch));
+                Log::error('Curl failed: ' . curl_error($ch));
             }
             curl_close($ch);
             return $result;
@@ -361,10 +337,20 @@ class PushNotificationService
         }
     }
 
-    public  function NotificationForCustomer($order, $user, $type)
+    // Keep old method for backward compatibility (but mark as deprecated)
+    public function NotificationForRestaurant($order, $user, $type)
+    {
+        return $this->NotificationForVendor($order, $user, $type);
+    }
+
+    // -------------------------------------------------------------------
+    // CUSTOMER NOTIFICATIONS (unchanged)
+    // -------------------------------------------------------------------
+    public function NotificationForCustomer($order, $user, $type)
     {
         try {
             $FcmWabToken = User::where(['id' => $user->id])->whereNotNull('web_token')->pluck('web_token')->toArray();
+            if (empty($FcmWabToken)) return;
             $message = [
                 "message" => [
                     "token" => $FcmWabToken[0],
@@ -374,16 +360,12 @@ class PushNotificationService
                     ]
                 ]
             ];
-
             $url = 'https://fcm.googleapis.com/v1/projects/' . setting('projectId') . '/messages:send';
-
             $headers = [
                 'Authorization: Bearer ' . $this->getAccessToken(),
                 'Content-Type: application/json'
             ];
-
             $ch = curl_init();
-
             curl_setopt($ch, CURLOPT_URL, $url);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
@@ -392,7 +374,7 @@ class PushNotificationService
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
             $result = curl_exec($ch);
             if ($result === FALSE) {
-                die('Curl failed: ' . curl_error($ch));
+                Log::error('Curl failed: ' . curl_error($ch));
             }
             curl_close($ch);
             return $result;
@@ -401,31 +383,30 @@ class PushNotificationService
         }
     }
 
-    public  function NotificationForAppRestaurant($order, $user, $type)
+    // -------------------------------------------------------------------
+    // APP NOTIFICATIONS (mobile device tokens) – unified
+    // -------------------------------------------------------------------
+    public function NotificationForAppVendor($order, $user, $type)
     {
         try {
-            $FcmWabToken = User::where(['id' => $user->id])->whereNotNull('device_token')->pluck('device_token')->toArray();
-
+            $deviceToken = User::where(['id' => $user->id])->whereNotNull('device_token')->value('device_token');
+            if (!$deviceToken) return;
+            $vendorName = $this->getVendorName($order);
             $message = [
-                "data" => [
-                    "token" => $FcmWabToken[0],
+                "message" => [
+                    "token" => $deviceToken,
                     "data" => [
                         'title' => 'Hello ' . $user->name,
-                        'body'  => "A new order #" . $order->id . " has been created by " . $order->user->name,
+                        'body'  => "A new order #" . $order->id . " has been created by " . $order->user->name . " on your {$vendorName} store.",
                     ],
                 ]
             ];
-            
-
             $url = 'https://fcm.googleapis.com/v1/projects/' . setting('projectId') . '/messages:send';
-
             $headers = [
                 'Authorization: Bearer ' . $this->getAccessToken(),
                 'Content-Type: application/json'
             ];
-
             $ch = curl_init();
-
             curl_setopt($ch, CURLOPT_URL, $url);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
@@ -434,7 +415,7 @@ class PushNotificationService
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
             $result = curl_exec($ch);
             if ($result === FALSE) {
-                die('Curl failed: ' . curl_error($ch));
+                Log::error('Curl failed: ' . curl_error($ch));
             }
             curl_close($ch);
             return $result;
@@ -443,119 +424,147 @@ class PushNotificationService
         }
     }
 
-    public function NotificationForAppCustomer($order, $user, $type)
-{
-    try {
-        $FcmWabToken = User::where('id', $user->id)->whereNotNull('device_token')->value('device_token');
-        
-        $message = [
-            "message" => [
-                "token" => $FcmWabToken,
-                "data" => [
-                    'title' => 'Hello ' . $user->name,
-                    'body'  => "Order #" . $order->order_code . " has been Successfully Created."
-                ],
-            ]
-        ];
-   
-        $url = 'https://fcm.googleapis.com/v1/projects/' . setting('projectId') . '/messages:send';
-
-        $headers = [
-            'Authorization: Bearer ' . $this->getAccessToken(),
-            'Content-Type: application/json'
-        ];
-
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
-        
-        $result = curl_exec($ch);
-        if ($result === FALSE) {
-            Log::error('Curl failed: ' . curl_error($ch));
-        }
-        curl_close($ch);
-        Log::info("FCM Response: " . $result);
-        return $result;
-
-    } catch (\Exception $exception) {
-        Log::error("FCM Error: " . $exception->getMessage());
+    // Old method – keep for compatibility
+    public function NotificationForAppRestaurant($order, $user, $type)
+    {
+        return $this->NotificationForAppVendor($order, $user, $type);
     }
-}
 
-
-    public  function sendNotificationOrderUpdate($order, $user, $type)
+    public function NotificationForAppCustomer($order, $user, $type)
     {
         try {
-    
+            $deviceToken = User::where('id', $user->id)->whereNotNull('device_token')->value('device_token');
+            if (!$deviceToken) return;
+            $message = [
+                "message" => [
+                    "token" => $deviceToken,
+                    "data" => [
+                        'title' => 'Hello ' . $user->name,
+                        'body'  => "Order #" . $order->order_code . " has been Successfully Created."
+                    ],
+                ]
+            ];
+            $url = 'https://fcm.googleapis.com/v1/projects/' . setting('projectId') . '/messages:send';
+            $headers = [
+                'Authorization: Bearer ' . $this->getAccessToken(),
+                'Content-Type: application/json'
+            ];
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
+            $result = curl_exec($ch);
+            if ($result === FALSE) {
+                Log::error('Curl failed: ' . curl_error($ch));
+            }
+            curl_close($ch);
+            Log::info("FCM Response: " . $result);
+            return $result;
+        } catch (\Exception $exception) {
+            Log::error("FCM Error: " . $exception->getMessage());
+        }
+    }
+
+    // -------------------------------------------------------------------
+    // ORDER UPDATE NOTIFICATION (unified)
+    // -------------------------------------------------------------------
+    public function sendNotificationOrderUpdate($order, $user, $type)
+    {
+        try {
             $fcmTokens = User::where(['id' => $user->id])->whereNotNull('device_token')->pluck('device_token')->toArray();
-            $FcmWabToken = User::where(['id' => $user->id])->whereNotNull('web_token')->pluck('web_token')->toArray();
-            if (!blank($fcmTokens)) {
+            $webTokens = User::where(['id' => $user->id])->whereNotNull('web_token')->pluck('web_token')->toArray();
+            
+            $notification = new OrderUpdated($order, []);
+            // We'll send to each token individually via the notification class.
+            // But OrderUpdated may handle tokens internally. To avoid breaking, we pass tokens.
+            if (!empty($fcmTokens)) {
                 if ($type == 'customer') {
                     $user->notify(new OrderUpdated($order, $fcmTokens));
-                } else if ($type == 'deliveryboy') {
+                } elseif ($type == 'deliveryboy') {
                     $user->notify(new OrderUpdated($order, $fcmTokens));
                 }
             }
-
-            if (!blank($FcmWabToken)) {
+            if (!empty($webTokens)) {
                 if ($type == 'customer') {
-                    $user->notify(new OrderUpdated($order, $FcmWabToken));
-                } else if ($type == 'deliveryboy') {
-                    $user->notify(new OrderUpdated($order, $FcmWabToken));
+                    $user->notify(new OrderUpdated($order, $webTokens));
+                } elseif ($type == 'deliveryboy') {
+                    $user->notify(new OrderUpdated($order, $webTokens));
                 }
             }
         } catch (\Exception $exception) {
+            Log::error("sendNotificationOrderUpdate error: " . $exception->getMessage());
         }
     }
 
+    // -------------------------------------------------------------------
+    // ACCESS TOKEN (unchanged)
+    // -------------------------------------------------------------------
     public function getAccessToken()
     {
         $client = new Client();
         $client->setAuthConfig(storage_path('app/firebase/service-account-file.json'));
         $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
         $client->useApplicationDefaultCredentials();
-
         $token = $client->fetchAccessTokenWithAssertion()['access_token'];
         return $token;
     }
 
+    // -------------------------------------------------------------------
+    // HELPER: Get vendor name dynamically
+    // -------------------------------------------------------------------
+    private function getVendorName($order)
+    {
+        // Try to get from vendor relation
+        if ($order->relationLoaded('vendor') && $order->vendor) {
+            return $order->vendor->name ?? ucfirst($order->vendor_type);
+        }
+        // Fallback: if vendor_type is set but vendor not loaded
+        if ($order->vendor_type) {
+            return ucfirst($order->vendor_type);
+        }
+        // Old restaurant based fallback
+        if ($order->restaurant) {
+            return $order->restaurant->name;
+        }
+        return 'Store';
+    }
+
+    // -------------------------------------------------------------------
+    // Legacy method kept for compatibility (but updated)
+    // -------------------------------------------------------------------
     public function sendWebNotificationn($order)
     {
-        $projectId = 'nula-5b66d';
+        $vendorName = $this->getVendorName($order);
+        $projectId = setting('projectId') ?: 'nula-5b66d';
         $url = 'https://fcm.googleapis.com/v1/projects/' . $projectId . '/messages:send';
         $FcmWebToken = User::where(['id' => auth()->user()->id])->whereNotNull('web_token')->pluck('web_token')->first();
         if (!$FcmWebToken) {
             Log::error('No web token found for user.');
             return false;
         }
-
         $message = [
             "message" => [
                 'token' => $FcmWebToken,
                 "notification" => [
-                    "body" => 'A new order has been placed at ' . ucfirst($order->restaurant->name) . '. The order amount is ' . $order->total,
+                    "body" => "A new order has been placed at {$vendorName}. The order amount is " . $order->total,
                     "title" => "New Order #" . $order->id,
                 ]
             ]
         ];
-
         $encodedData = json_encode($message);
         $headers = [
             'Authorization' => 'Bearer ' . $this->getAccessToken(),
             'Content-Type' => 'application/json'
         ];
-
         try {
             $client = new guzzle();
             $response = $client->post($url, [
                 'headers' => $headers,
                 'body' => $encodedData,
             ]);
-
             if ($response->getStatusCode() != 200) {
                 Log::error('Failed to send notification. Response: ' . $response->getBody());
                 return false;
@@ -564,7 +573,6 @@ class PushNotificationService
             Log::error('Failed to send notification: ' . $e->getMessage());
             return false;
         }
-
         Log::info('Notification sent successfully.');
         return true;
     }

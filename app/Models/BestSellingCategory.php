@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class BestSellingCategory extends Model
 {
     protected $table    = 'best_selling_category';
-    protected $fillable = ['category_id', 'restaurant_id', 'counter'];
+    protected $fillable = ['category_id', 'restaurant_id', 'counter', 'vendor_type', 'vendor_id'];
 
     public function category()
     {

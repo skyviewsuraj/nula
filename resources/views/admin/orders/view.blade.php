@@ -55,8 +55,9 @@
                                 <span
                                     class="text-xs">{{ \Carbon\Carbon::parse($order->created_at)->format('d M Y, h:i A') }}</span>
                             </li>
-                            <li class="text-xs">{{ __('frontend.restaurant') }} : <span
-                                    class="text-heading">{{ @$order->restaurant->name }}</span></li>
+                            <li class="text-xs">{{ ucfirst($order->vendor_type) }}: <span class="text-heading">{{ $order->vendor_store_name  ?? '' }}</span></li>
+                            {{-- <li class="text-xs">{{ __('frontend.restaurant') }} : <span
+                                    class="text-heading">{{ @$order->restaurant->name }}</span></li> --}}
                             <li class="text-xs">{{ __('levels.order_type') }} : <span
                                         class="text-heading">{{ $order->getOrderType }}</span></li>
                             <li class="text-xs">{{ __('order.payment_method') }} : <span
@@ -156,19 +157,33 @@
                         @foreach ($items as $itemKey => $item)
                             <div class="mb-3 pb-3 border-b last:mb-0 last:pb-0 last:border-b-0 border-gray-2">
                                 <div class="flex items-center gap-3 relative">
-                                    <h3
-                                        class="absolute top-5 -left-3 text-sm w-[26px] h-[26px] leading-[26px] text-center rounded-full text-white bg-heading">
-                                        {{ $item->quantity }}</h3>
-                                    <img class="w-16 h-16 rounded-lg flex-shrink-0" src="{{ $item->menuItem->image }}"
-                                        alt="thumbnail">
+                                    <h3 class="absolute top-5 -left-3 text-sm w-[26px] h-[26px] leading-[26px] text-center rounded-full text-white bg-heading">
+                                        {{ $item->quantity }}
+                                    </h3>
+                                    @php
+                                        $productImage = '';
+                                        $productName = '';
+                                        if ($item->item_type === 'menu_item' && $item->item) {
+                                            $productImage = $item->item->image;
+                                            $productName = $item->item->name;
+                                        } elseif ($item->item_type === 'product' && $item->item) {
+                                            $productImage = $item->item->first_image;
+                                            $productName = $item->item->product_name;
+                                        } else {
+                                            // fallback for old data
+                                            $productImage = $item->menuItem->image ?? '';
+                                            $productName = $item->menuItem->name ?? '';
+                                        }
+                                    @endphp
+                                    <img class="w-16 h-16 rounded-lg flex-shrink-0" src="{{ $productImage }}" alt="thumbnail">
                                     <div class="w-full">
-                                        <ad href="#"
-                                            class="text-sm font-medium capitalize transition text-heading hover:underline">{{ $item->menuItem->name }}</ad>
-                                        @if (!blank($item->variation))
-                                            <p class="capitalize text-xs mb-1.5">{{ __('order.variation') }} :
-                                                {{ json_decode($item->variation, true)['name'] }}</p>
+                                        <div class="text-sm font-medium capitalize transition text-heading hover:underline">{{ $productName }}</div>
+                                        @if ($item->item_type === 'menu_item' && $item->item && $item->item->variations)
+                                            @php $variation = json_decode($item->variation, true); @endphp
+                                            @if (!empty($variation['name']))
+                                                <p class="capitalize text-xs mb-1.5">{{ __('order.variation') }} : {{ $variation['name'] }}</p>
+                                            @endif
                                         @endif
-
                                         <h3 class="text-xs font-semibold">{{ currencyFormat($item->unit_price) }}</h3>
                                     </div>
                                 </div>
@@ -177,21 +192,17 @@
                                     <ul class="flex flex-col gap-1.5 mt-2">
                                         @if (!empty(json_decode($item->options)))
                                             <li class="flex gap-1">
-                                                <h3 class="capitalize text-xs w-fit whitespace-nowrap">
-                                                    {{ __('order.options') }}:</h3>
+                                                <h3 class="capitalize text-xs w-fit whitespace-nowrap">{{ __('order.options') }}:</h3>
                                                 <ul class="text-xs w-full py-1">
                                                     @foreach (json_decode($item->options, true) as $option)
-                                                        <li class="inline-block">
-                                                            {{ $option['name'] }}{{ $loop->last ? '' : ' ,' }}</li>
+                                                        <li class="inline-block">{{ $option['name'] }}{{ $loop->last ? '' : ' ,' }}</li>
                                                     @endforeach
                                                 </ul>
                                             </li>
                                         @endif
-
                                         @if (!blank($item->instructions))
                                             <li class="flex gap-1">
-                                                <h3 class="capitalize text-xs w-fit whitespace-nowrap">
-                                                    {{ __('levels.instructions') }} :</h3>
+                                                <h3 class="capitalize text-xs w-fit whitespace-nowrap">{{ __('levels.instructions') }} :</h3>
                                                 <p class="text-xs">{{ $item->instructions }}</p>
                                             </li>
                                         @endif
@@ -240,7 +251,7 @@
                         </div>
                         <div class="db-card-body">
                             <div class="flex items-center gap-3 mb-4">
-                                <img class="w-8 rounded-full" src="{{ $order->user->image }}" alt="avatar">
+                                <img class="w-8 rounded-full" src="{{ $order->user->image ?? '' }}" alt="avatar">
                                 <h4 class="font-semibold text-sm capitalize text-[#374151]">
                                     {{ $order->user->name ?? null }}
                                 </h4>
@@ -400,7 +411,7 @@
                     }
                 </style>
                 <div class="text-center pb-2">
-                    <h2> {{ setting('site_name') ? setting('site_name') : '' }} {{ __('frontend.restaurant') }} </h2>
+                    <h2> {{ setting('site_name') ? setting('site_name') : '' }} {{ ucfirst($order->vendor_type) }} </h2>
                     <h3>{{ __('frontend.food_ordering_delivery_system') }}</h3>
                     <p> {{ __('frontend.email') }}: {{ setting('site_email') }}</p>
                     <p class="mt-2 mb-2"> {{ __('frontend.tel') }}: {{ setting('site_phone_number') }}</p>
@@ -422,20 +433,24 @@
                     </thead>
                     <tbody>
 
-                    @foreach ($items as $itemKey => $item)
+                    @foreach ($items as $item)
                         <tr>
-                            <td class="text-start align-top pb-2 min-w-80"> {{ $item->quantity }}</td>
-                            <td class="text-start pb-2"> 
-                                {{ $item->menuItem->name }} {{ $item->variation ? ' ( ' . $item->variation['name'] . ' )' : '' }} 
-                                @if (!blank($item->options))
+                            <td class="text-start align-top pb-2 min-w-80">{{ $item->quantity }}</td>
+                            <td class="text-start pb-2">
+                                {{ $item->item_name }}
+                                @if ($item->item_type === 'menu_item' && $item->item && $item->item->variations)
+                                    @php $variation = json_decode($item->variation, true); @endphp
+                                    @if (!empty($variation['name']))
+                                        ( {{ $variation['name'] }} )
+                                    @endif
+                                @endif
+                                @if (!empty(json_decode($item->options)))
                                     @foreach (json_decode($item->options, true) as $option)
-                                    <span class="block">
-                                        <small>{{ $option['name'] }}</small>
-                                    </span>
+                                        <span class="block"><small>{{ $option['name'] }}</small></span>
                                     @endforeach
                                 @endif
                             </td>
-                            <td class="text-end align-top pb-2 min-w-80"> {{ currencyFormat($item->item_total) }}</td>
+                            <td class="text-end align-top pb-2 min-w-80">{{ currencyFormat($item->item_total) }}</td>
                         </tr>
                     @endforeach
                         

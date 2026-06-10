@@ -11,6 +11,10 @@ use App\Http\Services\StripeService;
 use App\Models\Address;
 use App\Models\Order;
 use App\Models\Restaurant;
+use App\Models\Pharmacy;
+use App\Models\Grocery;
+use App\Models\Florist;
+use App\Models\User;
 use Dipesh79\LaravelPhonePe\LaravelPhonePe;
 use Exception;
 use Illuminate\Http\Request;
@@ -34,7 +38,10 @@ class CheckoutController extends FrontendController
         if (blank(session()->get('cart'))) {
             return redirect('/');
         }
-
+        $vendor = $this->getVendorFromSession();
+        if (!$vendor) {
+            return redirect('/')->withError('Vendor not found.');
+        }
         $this->data['addresses'] = Address::where('user_id', auth()->user()->id)->get();
         $this->data['lastAddress'] = '';
 
@@ -51,77 +58,99 @@ class CheckoutController extends FrontendController
 
         $this->data['menuitems'] = session()->get('cart');
         $this->data['totalPayment'] = session()->get('cart')['totalPayAmount'];
-        $this->data['restaurant'] = Restaurant::find(session('session_cart_restaurant_id'));
+        $this->data['vendor'] = $vendor;
+        $this->data['restaurant'] = $vendor;
+        // $this->data['restaurant'] = Restaurant::find(session('session_cart_restaurant_id'));
         return view('frontend.restaurant.checkout', $this->data);
     }
 
     public function store(Request $request)
     {
-        $sessionRestaurantId = session('session_cart_restaurant_id');
-        if (blank($sessionRestaurantId)) {
-            return redirect(route('checkout.index'))->withError('The Restaurant not found');
+        $vendor = $this->getVendorFromSession();
+        if (!$vendor) {
+            return redirect(route('checkout.index'))->withError('Vendor not found.');
         }
 
         $this->setDeliveryCharge($request);
-        $restaurant = Restaurant::find($sessionRestaurantId);
-        $validator = $this->validateCheckoutRequest($request, $restaurant);
 
+        // Validation rules (same as before, but address may not be required for pickup)
         $cart = session()->get('cart');
-        if (!$cart || !isset($cart['delivery_type'])) {
-            $validation = [
-                'mobile' => 'required',
-                'address' => 'required|string',
-                'payment_type' => 'required|numeric',
-            ];
-        } else {
-            $validation = [
-                'mobile' => 'required',
-                'payment_type' => 'required|numeric',
-            ];
+        $validation = [
+            'mobile' => 'required|regex:/^([0-9\s\-\+\(\)]*)$/',
+            'payment_type' => 'required|numeric',
+        ];
+        if (empty($cart['delivery_type']) || $cart['delivery_type'] == false) {
+            $validation['address'] = 'required|string';
         }
 
-        $messages = [
-            'mobile.required' => 'The phone number field is required.',
-        ];
-
-        $validator = Validator::make($request->all(), $validation, $messages);
-        $validator->after(function ($validator) use ($request, $restaurant) {
+        $validator = Validator::make($request->all(), $validation);
+        $validator->after(function ($validator) use ($request, $vendor) {
             if ($request->payment_type == PaymentMethod::WALLET) {
-                if ((float) auth()->user()->balance->balance < (float) (session()->get('cart')['totalAmount'] + session()->get('delivery_charge'))) {
+                $total = (float) (session()->get('cart')['totalAmount'] + session()->get('delivery_charge'));
+                if ((float) auth()->user()->balance->balance < $total) {
                     $validator->errors()->add('payment_type', 'The Credit balance does not enough for this payment.');
                 }
             }
-        })->validate();
+        });
 
         if ($validator->fails()) {
-            return redirect(route('checkout.index'))->withError($validator);
+            return redirect(route('checkout.index'))->withErrors($validator)->withInput();
         }
 
-        if (auth()->check()) {
-            session()->put('checkoutRequest', $request->all());
-            $paymentType = $request->payment_type;
-            if ($paymentType == PaymentMethod::STRIPE) {
-                return $this->processStripePayment($restaurant);
-            } elseif ($paymentType == PaymentMethod::PAYSTACK) {
-                return $this->preparePaystackPaymentData($request);
-            } elseif ($paymentType == PaymentMethod::PAYTM) {
-                return $this->payWithPaytm($request);
-            } elseif ($paymentType == PaymentMethod::PHONEPE) {
-                return $this->phonePePayment($request);
-            } elseif ($paymentType == PaymentMethod::PAYPAL) {
-                return $this->initiatePaypalPayment();
-            } elseif ($paymentType == PaymentMethod::SSLCOMMERZ) {
-                return $this->sslcommerzPayment($request);
-            } elseif ($paymentType == PaymentMethod::RAZORPAY) {
-                return $this->processRazorpayPayment($request);
-            } else {
-                return $this->processDefaultPayment();
-            }
+        session()->put('checkoutRequest', $request->all());
+
+        $paymentType = $request->payment_type;
+        // Route to appropriate payment method (same as before, but ensure all methods call $this->handleOrderServiceResponse)
+        if ($paymentType == PaymentMethod::STRIPE) {
+            return $this->processStripePayment($vendor);
+        } elseif ($paymentType == PaymentMethod::PAYSTACK) {
+            return $this->preparePaystackPaymentData($request);
+        } elseif ($paymentType == PaymentMethod::PAYTM) {
+            return $this->payWithPaytm($request);
+        } elseif ($paymentType == PaymentMethod::PHONEPE) {
+            return $this->phonePePayment($request);
+        } elseif ($paymentType == PaymentMethod::PAYPAL) {
+            return $this->initiatePaypalPayment();
+        } elseif ($paymentType == PaymentMethod::SSLCOMMERZ) {
+            return $this->sslcommerzPayment($request);
+        } elseif ($paymentType == PaymentMethod::RAZORPAY) {
+            return $this->processRazorpayPayment($request);
         } else {
-            return redirect()->route('login');
+            return $this->processDefaultPayment();
         }
     }
+    private function getVendorFromSession()
+    {
+        $vendorId = session('session_cart_vendor_id');
+        $vendorType = session('session_cart_vendor_type');
 
+        if (!$vendorId && session('session_cart_restaurant_id')) {
+            $vendorId = session('session_cart_restaurant_id');
+            $vendorType = 'restaurant';
+        }
+
+        if (!$vendorId || !$vendorType) {
+            return null;
+        }
+
+        // अब $vendorId यूज़र आईडी है, इसलिए सीधे User मॉडल से वेंडर ढूँढें
+        $user = User::find($vendorId);
+        if (!$user) return null;
+
+        // फिर उस यूज़र से संबंधित शॉप मॉडल प्राप्त करें
+        switch ($vendorType) {
+            case 'restaurant':
+                return $user->restaurant;
+            case 'pharmacy':
+                return $user->pharmacy;
+            case 'grocery':
+                return $user->grocery;
+            case 'florist':
+                return $user->florist;
+            default:
+                return null;
+        }
+    }
     public function sslcommerzPayment($request)
     {
         try {
@@ -295,28 +324,35 @@ class CheckoutController extends FrontendController
         return $validator;
     }
 
-    protected function processStripePayment($restaurant)
+    protected function processStripePayment($vendor)
     {
-        $stripeService = new StripeService();
+        // Use $vendor if needed, but Stripe uses amount only
+        $stripeService = new \App\Http\Services\StripeService();
         $stripeParameters = [
             'amount' => session()->get('cart')['totalAmount'] + session()->get('delivery_charge'),
             'currency' => 'USD',
             'token' => request('stripeToken'),
             'description' => 'N/A',
         ];
-
         $payment = $stripeService->payment($stripeParameters);
         $orderService = $this->handlePaymentResponse($payment);
-
-        if ($orderService->status) {
-            $order = Order::find($orderService->order_id);
-            $this->clearSessionData();
-            $this->sendOrderNotifications($order);
-            return redirect(route('account.order.show', $order->id))->withSuccess('You order completed successfully.');
-        } else {
-            return redirect(route('checkout.index'))->withError($orderService->message);
-        }
+        return $this->handleOrderServiceResponse($orderService);
     }
+
+    // Update sendOrderNotifications to use vendor notification
+    // protected function sendOrderNotifications($order)
+    // {
+    //     try {
+    //         // For vendor (restaurant, pharmacy, grocery, florist)
+    //         app(PushNotificationService::class)->NotificationForVendor($order, $order->vendor, 'vendor');
+    //         // For customer
+    //         app(PushNotificationService::class)->NotificationForCustomer($order, auth()->user(), 'customer');
+    //     } catch (\Exception $exception) {
+    //         \Log::error('Notification error: ' . $exception->getMessage());
+    //     }
+    // }
+
+
 
     protected function preparePaystackPaymentData($request)
     {

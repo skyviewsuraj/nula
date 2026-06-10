@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\VendorController;
 use App\Http\Controllers\Frontend\TermController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CustomerController;
@@ -59,6 +60,7 @@ use App\Http\Controllers\Frontend\LocalizationController;
 use App\Http\Controllers\Admin\CollectionReportController;
 use App\Http\Controllers\Admin\PushNotificationController;
 use App\Http\Controllers\Admin\OrderNotificationController;
+use App\Http\Controllers\Admin\VendorOrderNotificationController;
 use App\Http\Controllers\Admin\ReservationReportController;
 use App\Http\Controllers\Admin\CreditBalanceReportController;
 use App\Http\Controllers\Admin\UpdateScriptVersionController;
@@ -113,6 +115,7 @@ Route::group(['middleware' => ['installed', 'license-activate']], function () {
     Route::get('/restaurant-register',                      [HomeController::class, 'restaurantRegister'])->name('restaurantRegister');
     Route::get('/home',                                     [HomeController::class, 'index'])->name('home');
     Route::get('/',                                         [HomeController::class, 'index'])->name('home');
+    Route::get('/vendor/{type}/{slug}', [VendorController::class, 'show'])->name('vendor.show');
     Route::get('restaurant/{restaurant}',                   [RestaurantController::class, 'show'])->name('restaurant.show');
     Route::post('restaurant/ratings',                       [RestaurantController::class, 'Ratings'])->name('restaurant.ratings-update')->middleware('auth');
 
@@ -449,7 +452,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'installed', 'licens
     
 });
 
-Route::group(['prefix' => 'admin', 'middleware' => ['auth'], 'as' => 'admin.'], function () {
+Route::group(['prefix' => 'admin', 'middleware' => ['auth','verify.restaurant'], 'as' => 'admin.'], function () {
     Route::get('/vendor_dashboard',[NewDashboardController::class,'index'])->name('new-dashboard');
     // Manage Products using Livewire Component
     // Route::get('/manage-products', ProductManager::class)->name('products.index');
@@ -473,6 +476,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth'], 'as' => 'admin.'], 
     Route::get('vendor-orders/product-receive/{id}/{status}',      [VendorOrderController::class, 'productReceiveIndex'])->name('vendor-orders.product-receive-index');
     Route::get('vendor-order/change-status/{id}/{status}',         [VendorOrderController::class, 'changeStatus'])->name('vendor-order.change-status');
 
+    Route::get('vendor-order-notification',                        [VendorOrderNotificationController::class, 'index'])->name('vendor-order-notification.index');
+    Route::get('vendor-order-notification/{id}/accept/{deliveryStatus}', [VendorOrderNotificationController::class, 'accept'])->name('vendor-order-notification.accept');
+    Route::get('get-vendor-order-notification',                    [VendorOrderNotificationController::class, 'getOrderNotification'])->name('vendor-order-notification.get-order-notifications');
+
+    
     // -----------------------------------------------------------------------------
     // PHARMACY
     // -----------------------------------------------------------------------------

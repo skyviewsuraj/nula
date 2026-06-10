@@ -13,9 +13,9 @@ use App\Models\Restaurant;
 use App\Libraries\MyString;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
-use App\Models\OrderHistory;
+use App\Models\VendorOrderHistory;
 use App\Enums\DiscountStatus;
-use App\Models\OrderLineItem;
+use App\Models\VendorOrderItem;
 use App\Enums\OrderTypeStatus;
 use App\Models\DeliveryBoyAccount;
 use App\Enums\ProductReceiveStatus;
@@ -113,6 +113,7 @@ class VendorOrderService
 
     public function cancel(int $orderId) // done
     {
+        // dd($orderId);
         $order = VendorOrder::where([
             'status' => OrderStatus::PENDING,
             'id'     => $orderId,
@@ -154,7 +155,6 @@ class VendorOrderService
     }
 
     public function process(int $orderId) // done
-
     {
         $order = VendorOrder::where([
             'status' => OrderStatus::ACCEPT,
@@ -252,7 +252,7 @@ class VendorOrderService
                             $order->paid_amount    = $order->total;
                             $order->payment_status = PaymentStatus::PAID;
 
-                            $restaurant          = Restaurant::find($order->restaurant_id);
+                            $restaurant          = Restaurant::find($order->vendor_id);
                             $restaurantBalanceId = !blank($restaurant) ? $restaurant->user->balance_id : 0;
                             $amount              = ($order->sub_total / 100) * $this->commission;
                             $transfer            = app(TransactionService::class)->transfer($restaurantBalanceId, $this->adminBalanceId,  $amount, $orderId);
@@ -265,7 +265,7 @@ class VendorOrderService
                         }
                     }
                 } else {
-                    $restaurant          = Restaurant::find($order->restaurant_id);
+                    $restaurant          = Restaurant::find($order->vendor_id);
                     $restaurantBalanceId = !blank($restaurant) ? $restaurant->user->balance_id : 0;
                     $amount              = ($order->sub_total - ($order->sub_total / 100) * $this->commission);
                     $transfer            = app(TransactionService::class)->transfer($this->adminBalanceId, $restaurantBalanceId, $amount, $orderId);
@@ -308,7 +308,7 @@ class VendorOrderService
         ])->first();
         if (!blank($order)) {
             if ($productReceiveStatus == ProductReceiveStatus::RECEIVE) {
-                $restaurant          = Restaurant::find($order->restaurant_id);
+                $restaurant          = Restaurant::find($order->vendor_id);
                 $restaurantBalanceId = !blank($restaurant) ? $restaurant->user->balance_id : 0;
                 $amount        = ($order->sub_total - ($order->sub_total / 100) * $this->commission);
                 $transfer      = app(TransactionService::class)->transfer($this->adminBalanceId, $restaurantBalanceId, $amount, $orderId);
@@ -339,23 +339,23 @@ class VendorOrderService
 
     public function status(int $orderId, int $status) // done
     {
-        $orderHistory = OrderHistory::where(['order_id' => $orderId])->latest()->first();
+        $orderHistory = VendorOrderHistory::where(['vendor_order_id' => $orderId])->latest()->first();
         if (!blank($orderHistory)) {
             if ($orderHistory->current_status != $status) {
-                $orderHistory = OrderHistory::create([
-                    'order_id'        => $orderId,
+                $orderHistory = VendorOrderHistory::create([
+                    'vendor_order_id' => $orderId,
                     'previous_status' => $orderHistory->current_status,
                     'current_status'  => $status,
                 ]);
             }
         } else {
-            $orderHistory = OrderHistory::create([
-                'order_id'        => $orderId,
+            $orderHistory = VendorOrderHistory::create([
+                'vendor_order_id'        => $orderId,
                 'previous_status' => null,
                 'current_status'  => OrderStatus::PENDING,
             ]);
-            $orderHistory = OrderHistory::create([
-                'order_id'        => $orderId,
+            $orderHistory = VendorOrderHistory::create([
+                'vendor_order_id'        => $orderId,
                 'previous_status' => $orderHistory->current_status,
                 'current_status'  => $status,
             ]);
@@ -369,12 +369,12 @@ class VendorOrderService
 
     public function bestSelling(int $orderId)
     {
-        $orderItems = OrderLineItem::where(['order_id' => $orderId])->get();
+        $orderItems = VendorOrderItem::where(['order_id' => $orderId])->get();
         if (!blank($orderItems)) {
             foreach ($orderItems as $item) {
                 $bestProduct = MenuItem::where([
                     'id' => $item->menu_item_id,
-                    'restaurant_id'    => $item->restaurant_id,
+                    'vendor_id'    => $item->vendor_id,
                 ])->first();
                 if ($bestProduct) {
                     $bestProduct->counter = $bestProduct->counter + $item->quantity;
@@ -384,7 +384,7 @@ class VendorOrderService
                     foreach ($item->menuItem->categories as $category) {
                         $bestCategory = BestSellingCategory::where([
                             'category_id' => $category->id,
-                            'restaurant_id'     => $item->restaurant_id,
+                            'vendor_id'     => $item->vendor_id,
                         ])->first();
                         if ($bestCategory) {
                             $bestCategory->counter = $bestCategory->counter + $item->quantity;
@@ -392,7 +392,7 @@ class VendorOrderService
                         } else {
                             BestSellingCategory::create([
                                 'category_id' => $category->id,
-                                'restaurant_id'     => $item->restaurant_id,
+                                'vendor_id'     => $item->vendor_id,
                                 'counter'     => $item->quantity,
                             ]);
                         }
@@ -448,9 +448,13 @@ class VendorOrderService
                     ]);
                 }
             }
+            $vendor = User::find($data['vendor_id']);
+
+            $businessCategory = $vendor->business_category; 
             $order = [
                 'user_id'         => $data['user_id'],
-                'restaurant_id'   => $data['restaurant_id'],
+                'vendor_id'   => $data['vendor_id'],
+                'business_category' => strtolower($businessCategory),
                 'total'           => $data['total'] + $data['delivery_charge'],
                 'sub_total'       => $data['total'],
                 'delivery_charge' => $data['delivery_charge'],
@@ -470,8 +474,8 @@ class VendorOrderService
     
             $order   = VendorOrder::create($order);
             $orderId = $order->id;
-            OrderHistory::create([
-                'order_id'        => $orderId,
+            VendorOrderHistory::create([
+                'vendor_order_id'        => $orderId,
                 'previous_status' => null,
                 'current_status'  => OrderStatus::PENDING,
             ]);
@@ -497,14 +501,13 @@ class VendorOrderService
                         }
                     }
                     $orderLineItems[$i] = [
-                        'order_id'                  => $orderId,
-                        'restaurant_id'             => $item['restaurant_id'],
-                        'menu_item_id'              => $item['menu_item_id'],
+                        'vendor_order_id'                  => $orderId,
+                        'vendor_id'             => $item['vendor_id'],
+                        'product_id'              => $item['product_id'],
                         'quantity'                  => $item['quantity'],
                         'unit_price'                => $item['unit_price'],
                         'discounted_price'          => $item['discounted_price'],
                         'item_total'                => ($item['unit_price'] * $item['quantity']),
-                        'menu_item_variation_id' => $item['menu_item_variation_id'],
                         'options'                   => json_encode($item['options']),
                         'instructions'              => $item['instructions'],
                         'options_total'             => $optionTotal,
@@ -513,7 +516,7 @@ class VendorOrderService
                     ];
                     $i++;
                 }
-                OrderLineItem::insert($orderLineItems);
+                VendorOrderItem::insert($orderLineItems);
                 ResponseService::set([
                     'status'   => true,
                     'order_id' => $orderId,

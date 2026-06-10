@@ -50,10 +50,10 @@ $(document).ready(function () {
 
     $("#date-search").on("click", function () {
         let startDate = $("#start_date").val();
-        let endDate   = $("#end_date").val();
+        let endDate = $("#end_date").val();
         let orderType = $("#order_type").val();
-        let code      = $("#code").val();
-        let status    = $("#status").val();
+        let code = $("#code").val();
+        let status = $("#status").val();
         $("#maintable").DataTable().destroy();
         load_data(startDate, endDate, orderType, code, status);
     });
@@ -73,10 +73,10 @@ $(document).ready(function () {
         let divID = $(this).data('divId');
 
         $('.dt-length, .dt-search, .dt-info, .dt-paging').hide();
-    
+
         var printContents = document.getElementById(divID).innerHTML;
         var originalContents = document.body.innerHTML;
-    
+
         var printWindow = window.open();
 
         printWindow.document.open();
@@ -86,14 +86,14 @@ $(document).ready(function () {
         printWindow.document.write(printContents);
         printWindow.document.write('</body></html>');
         printWindow.document.close();
-        
+
         printWindow.onload = function () {
             printWindow.focus();
             printWindow.print();
             printWindow.close();
             $('.dt-length, .dt-search, .dt-info, .dt-paging').show();
         };
-        
+
     })
 
 });

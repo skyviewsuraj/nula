@@ -16,6 +16,8 @@ use App\Http\Controllers\Api\v1\CuisineController;
 use App\Http\Controllers\Api\v1\MenuItemController;
 use App\Http\Controllers\Api\v1\NotificationOrderController;
 use App\Http\Controllers\Api\v1\OrderController;
+use App\Http\Controllers\Api\v2\OrderController as OrderControllerV2;
+use App\Http\Controllers\Api\v1\VendorOrderController;
 use App\Http\Controllers\Api\v1\OtpLoginController;
 use App\Http\Controllers\Api\v1\PopularRestaurantController;
 use App\Http\Controllers\Api\v1\PushNotificationController;
@@ -34,7 +36,7 @@ use App\Http\Controllers\Api\v1\TransactionController;
 use App\Http\Controllers\Api\v1\WithdrawController;
 use App\Http\Controllers\Api\v1\PaymentController;
 use App\Http\Controllers\Api\v1\GroceryController;
-use App\Http\Controllers\Api\v1\PharmacyController;
+use App\Http\Controllers\Api\v1\VendorController;
 use App\Http\Controllers\Api\v1\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -73,6 +75,7 @@ Route::group(['prefix' => 'v1'], function () {
 
     Route::get('status/{name}/{flip?}',                         [StatusController::class, 'index']); //done
     Route::get('status-order/{id}',                             [StatusController::class, 'getOrderStatus']); //done
+    Route::get('status-vendor-order/{id}',                      [StatusController::class, 'getVendorOrderStatus']); //done
 
     Route::get('status/{name}/{flip?}',                         [StatusController::class, 'index']); //done
     Route::get('settings',                                      [SettingController::class, 'index']); //done
@@ -171,11 +174,26 @@ Route::group(['prefix' => 'v1'], function () {
     Route::post('payment-status', [PaymentController::class, 'paymentStatus']);
 
     //vendor list
-    Route::post('/vendor-list',[PharmacyController::class, 'getVendorList']);
+    Route::post('/vendor-list',[VendorController::class, 'getVendorList']);
+    Route::post('vendors-with-products',          [VendorController::class, 'getVendorsWithProducts']);
     
     //products
     Route::get('pharmacy-products',  [ProductController::class, 'getPharmacyProducts']);
     Route::get('grocery-products',   [ProductController::class, 'getGroceryProducts']);
     Route::get('flocery-products',   [ProductController::class, 'getFloceryProducts']);
     Route::post('products',          [ProductController::class, 'getProducts']); 
+    Route::post('vendor-products',          [ProductController::class, 'getVendorProducts']);
+
+    //vendor orders
+    Route::get('vendor-orders',                                        [VendorOrderController::class, 'index']); 
+    Route::post('vendor-orders',                                       [VendorOrderController::class, 'store']); 
+    Route::put('vendor-orders/{id}',                                   [VendorOrderController::class, 'update']);
+    Route::get('vendor-orders/{id}/show',                              [VendorOrderController::class, 'show']); 
+    Route::post('vendor-orders/payment',                               [VendorOrderController::class, 'orderPayment']); 
+    Route::get('vendor-orders/{id}/download-attachment',               [VendorOrderController::class, 'attachment']);
+    Route::get('vendor-orders/cancel/{id}',                            [VendorOrderController::class, 'orderCancel']); 
+});
+Route::group(['prefix' => 'v2'], function () {
+    Route::get('orders',                                       [OrderControllerV2::class, 'index']); //done
+    Route::post('orders',                                       [OrderControllerV2::class, 'store']); //done
 });

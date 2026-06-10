@@ -32,7 +32,7 @@ class RegisterController extends Controller
         }
 
         $role     = Role::find($request->get('role'));
-
+        // dd($role);
         if (blank($role)) {
             return response()->json([
                 'data'    => [],

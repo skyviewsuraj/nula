@@ -351,6 +351,7 @@ class RestaurantController extends BackendController
 
     public function restaurantStore(RestaurantStoreRequest $request)
     {
+        dd($request->all());
         $restaurant                  = new Restaurant;
         $restaurant->user_id         = auth()->id();
         $restaurant->name            = $request->name;

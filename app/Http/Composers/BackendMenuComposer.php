@@ -63,15 +63,15 @@ class BackendMenuComposer
         $usercategory=auth()->user()->business_category;
         if($usercategory=='Pharmacy')
         {
-            $userMenu=['vendor_dashboard','manage_pharmacy','manage_products'];
+            $userMenu=['vendor_dashboard','manage_pharmacy','manage_products','vendor_orders'];
         }
         if($usercategory=='Grocery')
         {
-            $userMenu=['vendor_dashboard','manage_grocery','manage_products'];
+            $userMenu=['vendor_dashboard','manage_grocery','manage_products','vendor_orders'];
         }
         if($usercategory=='Florist')
         {
-            $userMenu=['vendor_dashboard','manage_florist','manage_products'];
+            $userMenu=['vendor_dashboard','manage_florist','manage_products','vendor_orders'];
         }
         $backendMenus = BackendMenu::where(['status' => 1]);
         if((auth()->user()->business_category=='Pharmacy') || (auth()->user()->business_category=='Grocery') || (auth()->user()->business_category=='Florist'))
@@ -79,7 +79,7 @@ class BackendMenuComposer
             $backendMenus=$backendMenus->whereIn('name',$userMenu)->orderBy('priority','ASC');
         }else if(auth()->user()->business_category=='Food')
         {
-            $userMenu=['manage_pharmacy','manage_grocery','manage_florist','vendor_dashboard'];
+            $userMenu=['manage_pharmacy','manage_grocery','manage_florist','vendor_dashboard','manage_products','vendor_orders'];
             $backendMenus=$backendMenus->whereNotIn('name',$userMenu);
         }
         $backendMenus=$backendMenus->get()->toArray();

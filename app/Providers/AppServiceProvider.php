@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use App\Http\Composers\BackendMenuComposer;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -47,5 +48,10 @@ class AppServiceProvider extends ServiceProvider
 
 
         Paginator::useBootstrap();
+        
+        Relation::morphMap([
+            'menu_item' => \App\Models\MenuItem::class,
+            'product'   => \App\Models\Product::class,
+        ]);
     }
 }

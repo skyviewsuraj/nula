@@ -153,9 +153,9 @@ class AccountController extends FrontendController
 
     public function orderShow($id)
     {
-        $this->data['order'] = Order::where('user_id', auth()->id())->findOrFail($id);
-        $this->data['items'] = OrderLineItem::with('menuItem', 'variation')->with('restaurant')->where(['order_id' => $this->data['order']->id])->get();
-
+        $order = Order::with(['items.item'])->where('user_id', auth()->id())->findOrFail($id);
+        $this->data['order'] = $order;
+        $this->data['items'] = $order->items;
         return view('frontend.account.order_details', $this->data);
     }
 

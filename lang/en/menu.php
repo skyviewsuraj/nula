@@ -62,5 +62,7 @@ return array (
   'manage_pharmacy'                => "Manage Pharmacy",
   'manage_florist'                => "Manage Florist",
   'manage_products'                => "Manage Products",
-  'vendor_dashboard'              => "Dashboard"
+  'vendor_dashboard'              => "Dashboard",
+  'vendor_orders'              => "Vendor Orders",
+  'vendor_pending_orders'              => "Vendor Pending Orders"
 );

@@ -66,31 +66,31 @@
                             </svg>
                         </button>
 
-                        <div class="cart-meta-group">
-                            <h4 class="cart-name">
-                                {{ $content['name'] }}
-                            </h4>
-                            @if (isset($content['variation']['name']) && isset($content['variation']['price']))
-                                <h5 class="cart-size">{{ $content['variation']['name'] }} </h5>
-                            @endif
-                            @if (!blank($content['options']))
-                                @foreach ($content['options'] as $option)
-                                    <h6 class="cart-extra pt-2" wire:key="{{ $option['id'] }}">+ {{ $option['name'] }}</h6>
-                                @endforeach
+                         <div class="cart-meta-group">
+                            <h4 class="cart-name">{{ $content['name'] }}</h4>
+
+                            {{-- केवल मेनू आइटम (restaurant) के लिए variation और options दिखाएँ --}}
+                            @if(isset($content['item_type']) && $content['item_type'] == 'menu_item')
+                                @if (isset($content['variation']['name']) && isset($content['variation']['price']))
+                                    <h5 class="cart-size">{{ $content['variation']['name'] }}</h5>
+                                @endif
+                                @if (!blank($content['options']))
+                                    @foreach ($content['options'] as $option)
+                                        <h6 class="cart-extra pt-2">+ {{ $option['name'] }}</h6>
+                                    @endforeach
+                                @endif
                             @endif
                         </div>
-                        <div class="cart-action-group">
-                            <h5 class="cart-price"> {{ setting('currency_code') }}{{ $content['totalPrice'] }} </h5>
 
+                        <div class="cart-action-group">
+                            <h5 class="cart-price">{{ setting('currency_code') }}{{ $content['totalPrice'] }}</h5>
                             <div class="cart-counter">
-                                <button wire:click.prevent="removeItemQty('{{ $key }}')"
-                                    class="fa-solid fa-minus cart-counter-minus"></button>
+                                <button wire:click.prevent="removeItemQty('{{ $key }}')" class="fa-solid fa-minus cart-counter-minus"></button>
                                 <input type="number" step=".01" wire:model="carts.items.{{ $key }}.qty"
                                     id="carts.items.{{ $key }}.qty" class="cart-counter-value"
                                     wire:keyup="changeEvent('{{ $key }}')" value="{{ $content['qty'] }}"
                                     min="1" max="99">
-                                <button wire:click.prevent="addItemQty('{{ $key }}')"
-                                    class="fa-solid fa-plus cart-counter-plus"></button>
+                                <button wire:click.prevent="addItemQty('{{ $key }}')" class="fa-solid fa-plus cart-counter-plus"></button>
                             </div>
                         </div>
                     </li>

@@ -66,8 +66,19 @@ class OrderController extends BackendController
      */
     public function show($id)
     {
-        $this->data['order'] = Order::orderowner()->findOrFail($id);
-        $this->data['items'] = OrderLineItem::with('menuItem', 'variation')->with('restaurant')->where(['order_id' => $this->data['order']->id])->get();
+        $order = Order::orderowner()->with(['items.item'])->findOrFail($id);
+        // dd($order->toArray());
+        // // Load polymorphic items (menu_item or product)
+        // foreach ($order->items as $item) {
+        //     if ($item->item_type === 'menu_item') {
+        //         $item->load('item'); // assumes you have item() relation in OrderLineItem
+        //     } elseif ($item->item_type === 'product') {
+        //         $item->load('item');
+        //     }
+        // }
+        
+        $this->data['order'] = $order;
+        $this->data['items'] = $order->items; // or keep as separate variable
         return view('admin.orders.view', $this->data);
     }
 

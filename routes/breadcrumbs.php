@@ -365,6 +365,30 @@ Breadcrumbs::for('orders/delivery', function ( $trail) {
     $trail->parent('orders');
     $trail->push(trans('validation.attributes.delivery'));
 });
+//vendor orders
+Breadcrumbs::for('vendor-orders', function ( $trail) {
+    $trail->parent('dashboard');
+    $trail->push(trans('validation.attributes.vendor-orders'), route('admin.vendor-orders.index'));
+});
+
+// Dashboard / Shop / Edit
+Breadcrumbs::for('vendor-orders/edit', function ( $trail) {
+    $trail->parent('vendor-orders');
+    $trail->push(trans('validation.attributes.edit'));
+});
+
+// Dashboard / Shop / Edit
+Breadcrumbs::for('vendor-orders/view', function ( $trail) {
+    $trail->parent('vendor-orders');
+    $trail->push(trans('validation.attributes.view'));
+});
+
+// Dashboard / Shop / Edit
+Breadcrumbs::for('vendor-orders/delivery', function ( $trail) {
+    $trail->parent('vendor-orders');
+    $trail->push(trans('validation.attributes.delivery'));
+});
+
 
 // Dashboard / User
 Breadcrumbs::for('administrators', function ( $trail) {

@@ -22,6 +22,7 @@ class BackendMenuTableSeeder extends Seeder
             'users_addon'         => 27,
             'report'              => 33,
             'setup'               => 42,
+            'vendor_orders'       => 57,
         ];
 
         $menus = [
@@ -367,6 +368,62 @@ class BackendMenuTableSeeder extends Seeder
                 'icon'      => 'fas fa-cogs',
                 'parent_id' => $parent['setup'],
                 'priority'  => 67,
+                'status'    => 1,
+            ],
+            [
+                'name'      => 'vendor_pending_orders',
+                'link'      => 'vendor-order-notification',
+                'icon'      => 'fas fa-cubes',
+                'parent_id' => $parent['vendor_orders'],
+                'priority'  => 152,
+                'status'    => 1,
+            ],
+            [
+                'name'      => 'vendor_orders',
+                'link'      => 'vendor-orders',
+                'icon'      => 'fas fa-dolly',
+                'parent_id' => 0,
+                'priority'  => 89,
+                'status'    => 1,
+            ],
+            [
+                'name'      => 'vendor_dashboard',
+                'link'      => 'vendor_dashboard',
+                'icon'      => 'fas fa-chart-line',
+                'parent_id' => 0,
+                'priority'  => 101,
+                'status'    => 1,
+            ],
+            [
+                'name'      => 'manage_pharmacy',
+                'link'      => 'pharmacies',
+                'icon'      => 'fas fa-pills',
+                'parent_id' => 0,
+                'priority'  => 102,
+                'status'    => 1,
+            ],
+            [
+                'name'      => 'manage_grocery',
+                'link'      => 'groceries',
+                'icon'      => 'fas fa-shopping-basket',
+                'parent_id' => 0,
+                'priority'  => 103,
+                'status'    => 1,
+            ],
+            [
+                'name'      => 'manage_florist',
+                'link'      => 'florists',
+                'icon'      => 'fas fa-flower',
+                'parent_id' => 0,
+                'priority'  => 104,
+                'status'    => 1,
+            ],
+            [
+                'name'      => 'manage_products',
+                'link'      => 'manage-products',
+                'icon'      => 'fas fa-box',
+                'parent_id' => 0,
+                'priority'  => 105,
                 'status'    => 1,
             ]
         ];
