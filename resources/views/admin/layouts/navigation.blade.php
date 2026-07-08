@@ -13,7 +13,6 @@
             $roleName = 'Florist Owner';
         }
         
-        // डैशबोर्ड लिंक के लिए शर्त
         $isAdminOrDelivery = $role && ($role->name == 'Admin' || $role->name == 'Delivery Boy');
     @endphp
     <a href="{{ $isAdminOrDelivery ? route('admin.dashboard.index') : route('home') }}" class="w-32 flex-shrink-0">

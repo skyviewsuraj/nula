@@ -1116,3 +1116,18 @@ Breadcrumbs::for('product/edit', function ($trail) {
         trans('validation.attributes.edit') . ' ' , route('admin.products.index')
     );
 });
+
+
+Breadcrumbs::for('zones', function ($trail) {
+    $trail->push('Zones', route('admin.zones.index'));
+});
+
+Breadcrumbs::for('zones/create', function ($trail) {
+    $trail->parent('zones');
+    $trail->push('Create Zone', route('admin.zones.create'));
+});
+
+Breadcrumbs::for('zones/edit', function ($trail, $zone) {
+    $trail->parent('zones');
+    $trail->push('Edit ' . $zone->name, route('admin.zones.edit', $zone));
+});

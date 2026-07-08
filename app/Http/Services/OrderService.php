@@ -458,6 +458,7 @@ class OrderService
     // -------------------------------------------------------------------
     public function order($data): object
     {
+    //   dd($data);
         try {
             $address = "";
             $latitude = "";
@@ -473,7 +474,7 @@ class OrderService
                         'apartment' => ""
                     ]);
                 } else {
-                    $address = Address::where('label_name', $data['addressLabel'])->first();
+                    $address = Address::where('label_name', $data['addressLabel'])->where('user_id',$data['user_id'])->first();
                     $latitude = $address->latitude;
                     $longitude = $address->longitude;
                     $address = json_encode([
@@ -483,6 +484,7 @@ class OrderService
                 }
             } else {
                 if($data['address'] == ''){
+                
                     $latitude = 0.0;
                     $longitude = 0.0;
                     $address = json_encode([
@@ -490,7 +492,8 @@ class OrderService
                         'apartment' => ''
                     ]);
                 }else {
-                    $address = Address::find($data['address']);
+                    $address = Address::where('address', $data['address'])->where('user_id',$data['user_id'])->first();
+                    // dd($address,$data['address'],$data);
                     $latitude = $address->latitude;
                     $longitude = $address->longitude;
                     $address = json_encode([
@@ -499,7 +502,7 @@ class OrderService
                     ]);
                 }
             }
-
+            //   dd($data,$latitude,$longitude);
             // ---- UNIFIED: Prepare order data (backward compatible) ----
             // If vendor_type and vendor_id are provided, use them directly.
             // Otherwise, try to derive from restaurant_id (old food orders)
@@ -645,6 +648,7 @@ class OrderService
     // -------------------------------------------------------------------
     public function orderUpdate(int $orderId, int $status)
     {
+        // dd($orderId, $status);
         $orderStatus = (object) [
             'status'  => false,
             'message' => 'Not found',

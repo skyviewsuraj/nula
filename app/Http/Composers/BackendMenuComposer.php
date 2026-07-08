@@ -60,6 +60,10 @@ class BackendMenuComposer
     }
     static function backendMenu()
     {
+        $user = auth()->user();
+        $roleId = $user->myrole ?? 0;
+
+       
         $usercategory=auth()->user()->business_category;
         if($usercategory=='Pharmacy')
         {
@@ -80,6 +84,9 @@ class BackendMenuComposer
         }else if(auth()->user()->business_category=='Food')
         {
             $userMenu=['manage_pharmacy','manage_grocery','manage_florist','vendor_dashboard','manage_products','vendor_orders'];
+            $backendMenus=$backendMenus->whereNotIn('name',$userMenu);
+        }else if($roleId == 4 | $roleId == 1){
+            $userMenu=['vendor_orders'];
             $backendMenus=$backendMenus->whereNotIn('name',$userMenu);
         }
         $backendMenus=$backendMenus->get()->toArray();

@@ -265,13 +265,17 @@ class OrderController extends Controller
 
     public function update(Request $request, $id)
     {
+        
         $status = [
-            OrderStatus::CANCEL => 'Cancel'
+            OrderStatus::CANCEL => 'Cancel',
+            // OrderStatus::PROCESS => 'Process'
         ];
 
         if((int) $id) {
             $order = Order::find($id);
+            // dd($order);
             if(!blank($order)) {
+                // dd($status,$status[$request->status]);
                 if(isset($status[$request->status])) {
                     $orderService = app(OrderService::class)->orderUpdate($id, $request->status);
 

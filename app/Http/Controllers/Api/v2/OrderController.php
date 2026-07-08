@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\v2;
 use App\Http\Services\PushNotificationService;
 use Carbon\Carbon;
 use App\Models\Order;
+use App\Models\Address;
 use App\Enums\OrderStatus;
 use App\Traits\ApiResponse;
 use App\Enums\PaymentMethod;
@@ -45,7 +46,7 @@ class OrderController extends Controller
     {
         $orders = Order::where('user_id', auth()->user()->id)
             ->orderBy('id', 'desc')
-            ->with(['items.item', 'vendor']) // polymorphic items + vendor
+            ->with(['items.item', 'vendor']) 
             ->get();
 
         $orders->map(function ($order) {
@@ -59,12 +60,10 @@ class OrderController extends Controller
             $order['updated_at_convert'] = food_date_format($order->updated_at);
             $order['deliveryBoy'] = $order->delivery_boy_id ? new UserResource($order->delivery) : null;
 
-            // Vendor info (unified)
             $order['vendor_type'] = $order->vendor_type;
             $order['vendor_id'] = (int)$order->vendor_id;
             $order['vendor_name'] = $order->vendor ? $order->vendor->name : null;
 
-            // Process items polymorphically
             foreach ($order->items as $item) {
                 $item['created_at_convert'] = food_date_format($order->created_at);
                 $item['updated_at_convert'] = food_date_format($order->updated_at);
@@ -143,17 +142,24 @@ class OrderController extends Controller
                 // Backward compatibility fields (old app)
                 'restaurant_id' => 'sometimes|required|integer',
                 // New unified fields
-                'vendor_type' => 'sometimes|required|string|in:restaurant,pharmacy,grocery,florist',
+                'vendor_type' => 'sometimes|required|string|in:food,pharmacy,grocery,florist',
                 'vendor_id' => 'sometimes|required|integer',
+                
+                 'address_id' => 'nullable|integer|exists:addresses,id',
+                'addressLabel' => 'nullable|string',
+                'address' => 'nullable|string',
+                'lat' => 'nullable|numeric',
+                'long' => 'nullable|numeric',
+                'apartment' => 'nullable|string',
             ]);
-
+            // dd($validator,$validator->fails());
             if ($validator->fails()) {
                 return response()->json(['status' => 422, 'message' => $validator->errors()], 422);
             }
 
             // Prepare unified order data
             $orderData = $this->prepareOrderData($request);
-
+            // dd( $orderData);
             Log::info('Unified Order Request: ', $orderData);
 
             $orderService = app(OrderService::class)->order($orderData);
@@ -195,7 +201,148 @@ class OrderController extends Controller
     /**
      * Prepare unified order data from request (backward compatible)
      */
-    private function prepareOrderData($request)
+     private function prepareOrderData($request)
+    {
+        $data = $request->all();
+    
+        // 1. Convert old restaurant format to unified vendor
+        if (isset($request->restaurant_id) && !isset($request->vendor_type)) {
+            $restaurant = Restaurant::find($request->restaurant_id);
+            if ($restaurant && $restaurant->user) {
+                $data['vendor_type'] = 'food';
+                $data['vendor_id'] = $restaurant->user->id;
+            } else {
+                $data['vendor_type'] = 'food';
+                $data['vendor_id'] = null;
+            }
+        }
+    
+        // 2. Normalize address information
+        $addressId = $request->address_id ?? null;
+        $addressLabel = $request->addressLabel ?? null;
+        $addressString = $request->address ?? null;
+        $lat = $request->lat ?? null;
+        $long = $request->long ?? null;
+        $apartment = $request->apartment ?? '';
+    
+        if ($addressId) {
+            // Saved address – fetch from DB
+            $address = Address::find($addressId);
+            // dd($address,$addressId);
+            if ($address && $address->user_id == auth()->user()->id) {
+                $data['addressLabel'] = $address->label_name;
+                $data['address'] = $address->address;
+                $data['lat'] = $address->latitude;
+                $data['long'] = $address->longitude;
+                $data['apartment'] = $address->apartment;
+            } else {
+                // Invalid address – fallback to empty
+                $data['addressLabel'] = null;
+                $data['address'] = $addressString ?? '';
+                $data['lat'] = $lat ?? 0.0;
+                $data['long'] = $long ?? 0.0;
+                $data['apartment'] = $apartment;
+            }
+        } elseif ($addressLabel) {
+            // Already set by frontend – use as is (the service will handle it)
+            // But ensure lat/long are set if not present
+            if (!$lat || !$long) {
+                // Maybe we should fetch from DB if label is not 'current'
+                if ($addressLabel != 'current') {
+                    $address = Address::where('label_name', $addressLabel)
+                        ->where('user_id', auth()->user()->id)
+                        ->first();
+                    if ($address) {
+                        $data['lat'] = $address->latitude;
+                        $data['long'] = $address->longitude;
+                        $data['address'] = $address->address;
+                        $data['apartment'] = $address->apartment;
+                    }
+                } else {
+                    // 'current' but missing lat/long – use defaults
+                    $data['lat'] = $lat ?? 0.0;
+                    $data['long'] = $long ?? 0.0;
+                    $data['address'] = $addressString ?? '';
+                    $data['apartment'] = $apartment;
+                }
+            }
+        } else {
+            // No addressLabel, no address_id – check if we have direct address + lat/long
+            if ($addressString && $lat && $long) {
+                // Treat as new address – use 'current' mode
+                $data['addressLabel'] = 'current';
+                $data['address'] = $addressString;
+                $data['lat'] = $lat;
+                $data['long'] = $long;
+                $data['apartment'] = $apartment;
+            } else {
+                // No address info – set empty
+                $data['addressLabel'] = null;
+                $data['address'] = $addressString ?? '';
+                $data['lat'] = $lat ?? 0.0;
+                $data['long'] = $long ?? 0.0;
+                $data['apartment'] = $apartment;
+            }
+        }
+    
+        // 3. Convert items (unchanged)
+        $unifiedItems = [];
+        foreach ($request->items as $item) {
+            if (isset($item['menu_item_id'])) {
+                $unifiedItems[] = [
+                    'item_type' => 'menu_item',
+                    'item_id'   => $item['menu_item_id'],
+                    'quantity'  => $item['quantity'],
+                    'unit_price'=> $item['unit_price'],
+                    'discounted_price' => $item['discounted_price'] ?? 0,
+                    'options'   => $item['options'] ?? [],
+                    'instructions' => $item['instructions'] ?? null,
+                    'menu_item_variation_id' => $item['menu_item_variation_id'] ?? null,
+                ];
+            } elseif (isset($item['item_type']) && isset($item['item_id'])) {
+                $unifiedItems[] = [
+                    'item_type' => $item['item_type'],
+                    'item_id'   => $item['item_id'],
+                    'quantity'  => $item['quantity'],
+                    'unit_price'=> $item['unit_price'],
+                    'discounted_price' => $item['discounted_price'] ?? 0,
+                    'options'   => $item['options'] ?? [],
+                    'instructions' => $item['instructions'] ?? null,
+                ];
+            } else {
+                continue; // skip invalid
+            }
+        }
+        $data['items'] = $unifiedItems;
+    
+        // 4. Payment fields (unchanged)
+        if (($request->paid_amount == '' || $request->paid_amount == 0) || $request->payment_method == PaymentMethod::CASH_ON_DELIVERY) {
+            $data['paid_amount'] = 0;
+            $data['payment_method'] = PaymentMethod::CASH_ON_DELIVERY;
+            $data['payment_status'] = PaymentStatus::UNPAID;
+        } else {
+            $data['paid_amount'] = $request->paid_amount;
+            $data['payment_method'] = $request->payment_type;
+            $data['payment_status'] = PaymentStatus::PAID;
+        }
+    
+        // 5. Ensure mandatory fields
+        $data['user_id'] = auth()->user()->id;
+        $data['total'] = $request->total;
+        $data['delivery_charge'] = $request->delivery_charge;
+        $data['order_type'] = $request->order_type;
+        // If address is still missing, set a default
+        if (!isset($data['address'])) {
+            $data['address'] = $request->address ?? '';
+        }
+        $data['mobile'] = $request->mobile ?? '';
+        $data['coupon_id'] = $request->coupon_id ?? null;
+        $data['coupon_amount'] = $request->coupon_amount ?? null;
+        $data['remarks'] = $request->remarks ?? '';
+    
+        return $data;
+    }
+    private function prepareOrderDataOld($request)
     {
         $data = $request->all();
 
@@ -204,11 +351,11 @@ class OrderController extends Controller
             // Old app: only restaurant_id
             $restaurant = Restaurant::find($request->restaurant_id);
             if ($restaurant && $restaurant->user) {
-                $data['vendor_type'] = 'restaurant';
+                $data['vendor_type'] = 'food';
                 $data['vendor_id'] = $restaurant->user->id;
             } else {
                 // fallback – should not happen
-                $data['vendor_type'] = 'restaurant';
+                $data['vendor_type'] = 'food';
                 $data['vendor_id'] = null;
             }
         }

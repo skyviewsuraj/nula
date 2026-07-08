@@ -77,10 +77,23 @@ use App\Http\Controllers\Admin\CashOnDeliveryOrderBalanceReportController;
 use App\Http\Controllers\Admin\ReservationController as ReservationsController;
 use App\Http\Controllers\Admin\NewDashboardController;
 use Illuminate\Support\Facades\Artisan;
-use App\Livewire\Admin\ProductManager;
+use App\Http\Controllers\Admin\ZoneController;
+
+use Illuminate\Support\Facades\Mail;
+use App\Mail\TestMail;
 
 
 
+Route::get('/test-mail', function () {
+    // Mail::to('suryamdlsk3@gmail.com')->send(new TestMail('Suraj', "Skyview"));
+    Mail::raw('SMTP test mail', function ($m) {
+        $m->to('suryamdlsk3@gmail.com')
+          ->subject('SMTP Working Test');
+    });
+
+
+    return 'Mail sent';
+});
 Route::get('/clear-cache', function () {
     Artisan::call('route:clear');
     Artisan::call('cache:clear');
@@ -449,6 +462,8 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'installed', 'licens
     // Route::post('/pharmacy/update/{id}',                         [PharmacyController::class, 'updatePharmacy'])->name('update.pharmacy');
     // Route::post('change-status-pharmacy',                            [PharmacyController::class,'changeStatusPharmacy'])->name('change.status.pharmacy');
     
+    Route::get('zones/get-data', [ZoneController::class, 'getData'])->name('zones.get-data');
+    Route::resource('zones', ZoneController::class);
     
 });
 
@@ -543,5 +558,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','verify.restaurant'],
         Route::get('/my/{id}/edit',  [FloristController::class, 'ownerEdit'])->name('owner.edit');
         Route::put('/my/{id}',       [FloristController::class, 'ownerUpdate'])->name('owner.update');
     });
+
+
+    Route::resource('orders',                                OrderController::class);
+    Route::get('orders/{order}/delivery',                   [OrderController::class, 'delivery'])->name('orders.delivery');
+    Route::get('get-orders',                                [OrderController::class, 'getOrder'])->name('orders.get-orders');
+    Route::get('orders/order-file/{id}',                    [OrderController::class, 'getDownloadFile'])->name('orders.order-file');
 
 });

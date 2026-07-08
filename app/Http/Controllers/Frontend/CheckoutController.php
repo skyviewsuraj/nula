@@ -133,11 +133,9 @@ class CheckoutController extends FrontendController
             return null;
         }
 
-        // अब $vendorId यूज़र आईडी है, इसलिए सीधे User मॉडल से वेंडर ढूँढें
         $user = User::find($vendorId);
         if (!$user) return null;
 
-        // फिर उस यूज़र से संबंधित शॉप मॉडल प्राप्त करें
         switch ($vendorType) {
             case 'restaurant':
                 return $user->restaurant;

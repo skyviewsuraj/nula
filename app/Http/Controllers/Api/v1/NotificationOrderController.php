@@ -34,7 +34,9 @@ class NotificationOrderController extends Controller
                 'message' => 'You don\'t have any permission to accept order.',
             ], 401);
         }
-
+         $user = auth()->user();
+        $zoneIds = $user->zones()->pluck('zones.id')->toArray();
+        // dd($zoneIds);
         $deliveryStatusHistoriesArray = DeliveryStatusHistories::where([
             'user_id' => auth()->user()->id,
             'status'  => DeliveryHistoryStatus::CANCEL,
@@ -210,9 +212,9 @@ class NotificationOrderController extends Controller
 
     public function show($id)
     {
-
         try{
-            $response = Order::where(['id' => $id,'order_type' =>OrderTypeStatus::DELIVERY])->latest()->with('items', 'items.menuItem', 'items.variation', 'invoice.transactions')->first();
+            $response = Order::where(['id' => $id,'order_type' =>OrderTypeStatus::DELIVERY])->latest()->with('items', 'items.menuItem', 'items.variation', 'invoice.transactions','vendor')->first();
+            // dd($response->vendor);
             if($response == null){
                 return $this->successResponse(['status'=> 200, 'message' => 'No available orders']);
             }

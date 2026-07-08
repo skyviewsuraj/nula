@@ -5,7 +5,7 @@
     </div>
     <nav class="db-sidebar-nav">
         @foreach ($backendMenus as $menu)
-            @if ($menu['link'] === '#')
+            @if (isset($menu['link']) && $menu['link'] === '#')
                 @if (isset($menu['child']))
                     <h5 class="db-sidebar-nav-title">{{ trans('menu.' . $menu['name']) }}</h5>
                     <ul class="db-sidebar-nav-list">
@@ -21,12 +21,14 @@
                 @endif
             @else
                 <ul class="db-sidebar-nav-list">
+                @if (isset($menu['link']))
                     <li class="db-sidebar-nav-item {{ Request::is('admin/' . $menu['link'] . '*') ? 'active' : '' }}">
                         <a href="{{ url('admin/' . $menu['link']) }}" class="db-sidebar-nav-menu">
                             <i class="{{ $menu['icon'] }} text-sm"></i>
                             <span class="">{{ trans('menu.' . $menu['name']) }}</span>
                         </a>
                     </li>
+                @endif
                 </ul>
             @endif
 

@@ -262,4 +262,9 @@ class User extends Authenticatable implements JWTSubject, HasMedia
     {
         return $this->hasOne(Florist::class);
     }
+
+    public function zones()
+    {
+        return $this->belongsToMany(Zone::class, 'zone_delivery_boys', 'delivery_boy_id', 'zone_id');
+    }
 }

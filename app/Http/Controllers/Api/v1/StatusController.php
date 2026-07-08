@@ -63,6 +63,7 @@ class StatusController extends Controller
     public function getOrderStatus( $id )
     {
         $order = Order::find($id);
+        // dd($order);
         if(!blank($order)) {
             $myRole      = auth()->user()->myrole;
             $allowStatus = [];

@@ -45,9 +45,9 @@ class RestaurantOrderController extends Controller
 
     public function history()
     {
-        $restaurant_id = auth()->user()->restaurant->id;
+        // $restaurant_id = auth()->user()->restaurant->id;
 
-        $orders = Order::where(['restaurant_id' => $restaurant_id, 'status' => OrderStatus::COMPLETED,])->orderBy('id', 'desc')->get();
+        $orders = Order::orderowner()->where(['status' => OrderStatus::COMPLETED,])->orderBy('id', 'desc')->get();
 
         if (!blank($orders)) {
             return response()->json([
@@ -65,9 +65,11 @@ class RestaurantOrderController extends Controller
 
     public function show($id)
     {
+        
         $restaurant_id = auth()->user()->restaurant->id;
         try {
-            $response = Order::where(['restaurant_id' => $restaurant_id, 'id' => $id])->latest()->with('items', 'items.menuItem', 'items.variation', 'invoice.transactions')->first();
+            $response = Order::where(['id' => $id])->latest()->with('items', 'items.menuItem', 'items.variation', 'invoice.transactions')->first();
+            // dd($response);
             if ($response == null) {
                 return $this->successResponse(['status' => 200, 'message' => 'No available orders']);
             }
@@ -85,6 +87,7 @@ class RestaurantOrderController extends Controller
     public function update(Request $request, $id)
     {
         $restaurant_id = auth()->user()->restaurant->id;
+        // dd($request->all(),$id,auth()->user()->vendor);
 
         if (auth()->user()->myrole != 3) {
             return response()->json([
@@ -93,7 +96,8 @@ class RestaurantOrderController extends Controller
             ], 401);
         }
 
-        $getOrder = Order::where(['id' => $id, 'restaurant_id' => $restaurant_id])->first();
+        $getOrder = Order::where(['id' => $id])->first();
+        // dd($getOrder);
         if (!blank($getOrder)) {
             $orderService = app(OrderService::class)->orderUpdate($id, $request->status);
             if ($orderService->status) {

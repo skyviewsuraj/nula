@@ -21,7 +21,7 @@ class AddressService
         $previousAddress = Address::where(['label'=>$request->label,'user_id'=>auth()->user()->id])->first();
         if(!blank($previousAddress)){
             $previousAddress->label = AddressType::OTHER;
-            $previousAddress->label_name = "";
+            $previousAddress->label_name = "OTHER";
             $previousAddress->save();
         }
         $address             = new Address;

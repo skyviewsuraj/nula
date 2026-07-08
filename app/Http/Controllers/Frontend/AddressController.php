@@ -17,7 +17,7 @@ class AddressController extends FrontendController
 
     public function store(AddressRequest $request)
     {
-
+        // dd($request->all());
         $address = app(AddressService::class)->store($request);
         if ($address) {
             return redirect()->route('checkout.index')->withSuccess('Address Successfully Added.');

@@ -30,8 +30,8 @@ class LoginController extends Controller
         }
         
         $user = auth('api')->user();
-       
         $role = $request->role;
+        // dd($user,$role);
         if ($role == UserRole::WAITER) {
             $restaurant = !blank($user->waiter->restaurant) ? new RestaurantResource($user->waiter->restaurant) : [];
             $waiter = $user->waiter->id;

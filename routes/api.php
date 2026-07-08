@@ -4,8 +4,10 @@ use App\Http\Controllers\Api\v1\AddressController;
 use App\Http\Controllers\Api\v1\AdminCommissionReportController;
 use App\Http\Controllers\Api\v1\AdministratorController;
 use App\Http\Controllers\Api\v1\Auth\LoginController;
+use App\Http\Controllers\Api\v2\Auth\LoginController as LoginControllerV2;
 use App\Http\Controllers\Api\v1\Auth\LogoutController;
 use App\Http\Controllers\Api\v1\Auth\MeController;
+use App\Http\Controllers\Api\v2\Auth\MeController as MeControllerV2;
 use App\Http\Controllers\Api\v1\Auth\RegisterController;
 use App\Http\Controllers\Api\v1\Auth\SocialLoginController;
 use App\Http\Controllers\Api\v1\BannerController;
@@ -15,6 +17,7 @@ use App\Http\Controllers\Api\v1\CouponController;
 use App\Http\Controllers\Api\v1\CuisineController;
 use App\Http\Controllers\Api\v1\MenuItemController;
 use App\Http\Controllers\Api\v1\NotificationOrderController;
+use App\Http\Controllers\Api\v2\NotificationOrderController as NotificationOrderControllerV2;
 use App\Http\Controllers\Api\v1\OrderController;
 use App\Http\Controllers\Api\v2\OrderController as OrderControllerV2;
 use App\Http\Controllers\Api\v1\VendorOrderController;
@@ -187,13 +190,21 @@ Route::group(['prefix' => 'v1'], function () {
     //vendor orders
     Route::get('vendor-orders',                                        [VendorOrderController::class, 'index']); 
     Route::post('vendor-orders',                                       [VendorOrderController::class, 'store']); 
+    Route::get('vendor-orders/{id}',                              [VendorOrderController::class, 'show']); 
     Route::put('vendor-orders/{id}',                                   [VendorOrderController::class, 'update']);
-    Route::get('vendor-orders/{id}/show',                              [VendorOrderController::class, 'show']); 
     Route::post('vendor-orders/payment',                               [VendorOrderController::class, 'orderPayment']); 
     Route::get('vendor-orders/{id}/download-attachment',               [VendorOrderController::class, 'attachment']);
     Route::get('vendor-orders/cancel/{id}',                            [VendorOrderController::class, 'orderCancel']); 
 });
+
+
 Route::group(['prefix' => 'v2'], function () {
+    // Route::post('login', 'Auth\LoginController@action');
+    Route::post('login',                                       [LoginControllerV2::class, 'action']); //done
     Route::get('orders',                                       [OrderControllerV2::class, 'index']); //done
     Route::post('orders',                                       [OrderControllerV2::class, 'store']); //done
+
+    Route::get('notification-order/{id}/show',                  [NotificationOrderControllerV2::class, 'show']); //done
+     Route::get('me',                                            [MeControllerV2::class, 'action']);
+
 });

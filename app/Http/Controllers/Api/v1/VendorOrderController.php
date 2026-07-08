@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Services\PushNotificationService;
 use Carbon\Carbon;
 use App\Models\VendorOrder;
+use App\Models\Order;
 use App\Enums\OrderStatus;
 use App\Traits\ApiResponse;
 use App\Enums\PaymentMethod;
@@ -25,9 +26,9 @@ use App\Http\Resources\v1\OrderResource;
 use App\Http\Services\TransactionService;
 use Illuminate\Support\Facades\Validator;
 use App\Notifications\NewShopOrderCreated;
-use App\Http\Resources\v1\OrderApiResource;
 use App\Http\Requests\Api\VendorOrderStoreRequest;
 use Illuminate\Support\Facades\Log;
+use App\Http\Resources\v2\OrderApiResource;
 
 class VendorOrderController extends Controller
 {
@@ -44,38 +45,21 @@ class VendorOrderController extends Controller
 
     public function index()
     {
-        $response = VendorOrder::where(['user_id' => auth()->user()->id])->orderBy('id', 'desc')->with('items')->get();
-        // dd($response, auth()->user()->id);
-        $response->map(function ($post) {
-            // $post['status_name']         = trans('order_status.' . $post->status);
-            $post['status_name'] = trim(strip_tags(html_entity_decode(trans('order_status.' . $post->status))));
-
-            $post['order_code']          = $post->order_code;
-            $post['address']             = orderAddress($post->address);
-            $post['order_type']          =  (int)$post->order_type;
-            $post['order_type_name']     =  $post->getOrderType;
-            $post['payment_method_name'] = trans('payment_method.' . $post->payment_method);
-            $post['created_at_convert']  = food_date_format($post->created_at);
-            $post['updated_at_convert']  = food_date_format($post->updated_at);
-            $post['deliveryBoy']         = $post->delivery_boy_id == null?null:new UserResource($post->delivery);
-
-            foreach ($post['items'] as $itemKey => $item) {
-                $post['items'][$itemKey]['created_at_convert'] = food_date_format($post->created_at);
-                $post['items'][$itemKey]['updated_at_convert'] = food_date_format($post->updated_at);
-                $post['items'][$itemKey]['product']['product_img']  = $item['product']->product_img;
-            }
-            // dd($post);
-            return $post;
-        });
-
-        return new OrderResource($response);
+        // $response = Order::where(['vendor_id' => auth()->user()->id])->orderBy('id', 'desc')->with('items')->get();
+         $response = Order::orderowner()
+            ->orderBy('id', 'desc')
+            // ->with(['delivery']) 
+            ->get();
+        //  dd($response->toArray());
+        return OrderApiResource::collection($response);
     }
 
     public function show($id)
     {
+        
         try{
-            $response = VendorOrder::where(['id' => $id, 'user_id' => auth()->user()->id])->latest()->with('items', 'invoice.transactions')->first();
-
+            $response = Order::where(['id' => $id])->latest()->with('items', 'invoice.transactions','user')->first();
+            // dd($response);
             if($response == null){
                 return $this->successResponse(['status'=> 200, 'message' => 'No available orders']);
             }

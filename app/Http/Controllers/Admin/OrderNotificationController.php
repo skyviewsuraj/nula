@@ -76,13 +76,15 @@ class OrderNotificationController extends BackendController
     public function getOrderNotification(Request $request)
     {
         if (request()->ajax()) {
-
+            $user = auth()->user();
+            $zoneIds = $user->zones()->pluck('zones.id')->toArray();
+            // dd($user,$zoneIds);
             $deliveryStatusHistoriesArray = DeliveryStatusHistories::where([
                 'user_id' => auth()->user()->id,
                 'status'  => DeliveryHistoryStatus::CANCEL,
             ])->get()->pluck('order_id')->toArray();
 
-            $orders = Order::where(['delivery_boy_id' => null,'order_type' =>OrderTypeStatus::DELIVERY])->whereIn('status', [OrderStatus::ACCEPT, OrderStatus::PROCESS])->latest()->whereNotIn('id', $deliveryStatusHistoriesArray)->get();
+            $orders = Order::where(['delivery_boy_id' => null,'order_type' =>OrderTypeStatus::DELIVERY])->whereIn('status', [OrderStatus::ACCEPT, OrderStatus::PROCESS])->latest()->whereIn('zone_id', $zoneIds)->whereNotIn('id', $deliveryStatusHistoriesArray)->get();
         //   dd($orders);
             $i          = 1;
             $orderArray = [];
