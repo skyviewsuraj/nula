@@ -84,6 +84,32 @@
                             <h3 class="db-card-title">{{ __('Zone Details') }}</h3>
                         </div>
                         <div class="db-card-body">
+                        {{-- <div class="form-group mt-4">
+                            <label class="form-label">{{ __('Assign Stores (Vendors)') }}</label>
+                            <div class="relative mb-2">
+                                <input type="text" id="vendorSearch" placeholder="{{ __('Search store...') }}" oninput="filterVendors(this.value)" class="db-field-control">
+                            </div>
+                            <div id="vendorsList" class="border rounded-md p-1" style="max-height: 250px; overflow-y: auto; background: #f9fafb;">
+                                @forelse($vendors as $vendor)
+                                    <label class="vendor-card flex items-center gap-3 border-b border-gray-100 hover:bg-gray-50 p-2 cursor-pointer {{ $vendor->zone_id ? 'assigned' : '' }}"
+                                        data-name="{{ strtolower($vendor->name) }}"
+                                        onclick="toggleVendor(this)">
+                                        <input type="checkbox" name="vendor_ids[]" value="{{ $vendor->type }}_{{ $vendor->id }}" {{ $vendor->zone_id ? 'checked disabled' : '' }}>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium text-gray-800">{{ $vendor->name }}</p>
+                                            @if($vendor->zone_id)
+                                                <p class="text-xs text-red-500">Already assigned to zone #{{ $vendor->zone_id }}</p>
+                                            @else
+                                                <p class="text-xs text-gray-400">Available</p>
+                                            @endif
+                                        </div>
+                                    </label>
+                                @empty
+                                    <p class="text-center text-gray-400 py-4">{{ __('No vendors found') }}</p>
+                                @endforelse
+                            </div>
+                            <span id="vendorSelectedCount" class="text-xs font-semibold text-indigo-600 mt-1 block">0 selected</span>
+                        </div> --}}
                             <div class="form-group">
                                 <label class="form-label required">{{ __('Zone Name') }}</label>
                                 <input type="text" name="name" class="db-field-control" value="{{ old('name') }}" placeholder="e.g. North Delhi, Saket Area..." required>

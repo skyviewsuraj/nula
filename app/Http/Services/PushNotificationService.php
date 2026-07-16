@@ -101,6 +101,7 @@ class PushNotificationService
             'Content-Type: application/json'
         );
         $this->fcmGlobalSubscribe($request);
+        // dd( $headers,);
         try {
             $ch = curl_init();
             curl_setopt($ch, CURLOPT_URL, "https://iid.googleapis.com/iid/v1/$deviceToken/rel/topics/$topic");
@@ -109,6 +110,7 @@ class PushNotificationService
             curl_setopt($ch, CURLOPT_POSTFIELDS, array());
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             $result = curl_exec($ch);
+            // dd($result);
             return response()->json([
                 'status' => 200,
                 'message' => 'Subscribed',

@@ -4,6 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Zone;
 use App\Models\User;
+use App\Models\Restaurant;
+use App\Models\Pharmacy;
+use App\Models\Florist;
+use App\Models\Grocery;
 use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -22,7 +26,10 @@ class ZoneController extends Controller
     {
         $role = Role::find(4);
         $deliveryBoys = User::role($role->name)->latest()->get();
-        return view('admin.zones.create', compact('deliveryBoys'));
+        // Get all vendors with their type
+        $vendors = $this->getAllVendors();
+        // dd($vendors);
+        return view('admin.zones.create', compact('deliveryBoys', 'vendors'));
     }
 
     public function store(Request $request)
@@ -55,7 +62,8 @@ class ZoneController extends Controller
         if ($request->delivery_boy_ids) {
             $zone->deliveryBoys()->sync($request->delivery_boy_ids);
         }
-
+         // Assign vendors
+        // $this->assignVendorsToZone($zone, $request->vendor_ids ?? []);
         return redirect()
             ->route('admin.zones.index')
             ->with('success', "Zone \"{$zone->name}\" has been successfully created.");
@@ -67,7 +75,11 @@ class ZoneController extends Controller
         $deliveryBoys = User::role($role->name)->latest()->get();
         $assignedIds = $zone->deliveryBoys->pluck('id')->toArray();
 
-        return view('admin.zones.edit', compact('zone', 'deliveryBoys', 'assignedIds'));
+        $vendors = $this->getAllVendors();
+         // Get IDs of vendors already assigned to this zone
+        $assignedVendorIds = $vendors->where('zone_id', $zone->id)->pluck('id')->toArray();
+
+        return view('admin.zones.edit', compact('zone', 'deliveryBoys', 'assignedIds', 'vendors', 'assignedVendorIds'));
     }
 
     public function update(Request $request, Zone $zone)
@@ -98,7 +110,8 @@ class ZoneController extends Controller
         ]);
 
         $zone->deliveryBoys()->sync($request->delivery_boy_ids ?? []);
-
+        // Sync vendors
+        // $this->assignVendorsToZone($zone, $request->vendor_ids ?? []);
         return redirect()
             ->route('admin.zones.index')
             ->with('success', "Zone \"{$zone->name}\" has been successfully updated.");
@@ -158,5 +171,49 @@ class ZoneController extends Controller
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
         }
+    }
+
+
+    private function getAllVendors()
+    {
+        $vendors = collect();
+
+        Restaurant::with('zone')->get()->each(function ($item) use ($vendors) {
+            $vendors->push((object) [
+                'id'      => $item->id,
+                'name'    => $item->name . ' (Restaurant)',
+                'type'    => 'restaurant',
+                'zone_id' => $item->zone_id,
+            ]);
+        });
+
+        Pharmacy::with('zone')->get()->each(function ($item) use ($vendors) {
+            $vendors->push((object) [
+                'id'      => $item->id,
+                'name'    => $item->name . ' (Pharmacy)',
+                'type'    => 'pharmacy',
+                'zone_id' => $item->zone_id,
+            ]);
+        });
+
+        Florist::with('zone')->get()->each(function ($item) use ($vendors) {
+            $vendors->push((object) [
+                'id'      => $item->id,
+                'name'    => $item->name . ' (Florist)',
+                'type'    => 'florist',
+                'zone_id' => $item->zone_id,
+            ]);
+        });
+
+        Grocery::with('zone')->get()->each(function ($item) use ($vendors) {
+            $vendors->push((object) [
+                'id'      => $item->id,
+                'name'    => $item->name . ' (Grocery)',
+                'type'    => 'grocery',
+                'zone_id' => $item->zone_id,
+            ]);
+        });
+
+        return $vendors->sortBy('name');
     }
 }

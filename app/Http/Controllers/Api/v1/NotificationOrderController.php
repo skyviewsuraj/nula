@@ -16,6 +16,8 @@ use App\Models\Order;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use App\Http\Services\PushNotificationService;
+
 
 class NotificationOrderController extends Controller
 {
@@ -149,7 +151,26 @@ class NotificationOrderController extends Controller
         }
 
         $productReceive = app(OrderService::class)->productReceive($id, $request->product_receive_status);
+        
         if($productReceive->status) {
+            $order = Order::find($productReceive->order_id);
+    
+            try {
+
+                // app(PushNotificationService::class)->NotificationForRestaurant($order, $order->restaurant->user, 'restaurant');
+                // app(PushNotificationService::class)->NotificationForCustomer($order,  $order->user, 'customer');
+
+                app(PushNotificationService::class)->sendNotificationOrderUpdate($order, $order->restaurant->user, 'restaurant');
+                app(PushNotificationService::class)->sendNotificationOrderUpdate($order,  $order->user, 'customer');
+            } catch (\Exception $exception) {
+                //
+            }
+
+            // try {
+            //     app(PushNotificationService::class)->sendNotificationOrderUpdate($order, $order->user,'customer');
+            // } catch(\Exception $e) {
+
+            // }
             return response()->json([
                 'status'  => 200,
                 'message' => 'You have received the product. carefully check your delivery product',

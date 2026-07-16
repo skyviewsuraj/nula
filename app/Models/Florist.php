@@ -151,4 +151,14 @@ class Florist extends BaseModel implements HasMedia
         // Implement rating logic – if you have rating tables for these vendors
         return 0; // temporary
     }
+
+    public function zone()
+    {
+        return $this->belongsTo(Zone::class);
+    }
+
+    public function scopeUnassigned($query)
+    {
+        return $query->whereNull('zone_id');
+    }
 }

@@ -220,4 +220,14 @@ class Restaurant extends BaseModel implements HasMedia
             return '<span class="db-table-badge text-red-600 bg-red-100">' . trans('statuses.' . Status::INACTIVE) . '</span>';
         }
     }
+
+    public function zone()
+    {
+        return $this->belongsTo(Zone::class);
+    }
+
+    public function scopeUnassigned($query)
+    {
+        return $query->whereNull('zone_id');
+    }
 }

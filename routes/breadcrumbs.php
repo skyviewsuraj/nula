@@ -1131,3 +1131,9 @@ Breadcrumbs::for('zones/edit', function ($trail, $zone) {
     $trail->parent('zones');
     $trail->push('Edit ' . $zone->name, route('admin.zones.edit', $zone));
 });
+
+//delivery-boys-map
+Breadcrumbs::for('delivery-boys-map', function ($trail) {
+    $trail->parent('dashboard');
+    $trail->push(trans('validation.attributes.delivery-boys'), route('admin.delivery-boys.map'));
+});

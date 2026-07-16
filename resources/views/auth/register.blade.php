@@ -118,8 +118,8 @@
                                                 class="form-control mobilenumber @error('mobile') is-invalid @enderror phone"
                                                 type="tel" id="number" name="phone" onkeypress='validate(event)'>
 
-                                            <input type="hidden" id="code" name="countrycode" value="1">
-                                            <input type="hidden" id="code_name" name="countrycodename" value="us">
+                                            <input type="text" id="code" name="countrycode" value="{{old('countrycode')}}">
+                                            <input type="text" id="code_name" name="countrycodename" value="{{old('countrycodename')}}">
 
                                             @error('phone')
                                                 <div class="invalid-feedback d-block">

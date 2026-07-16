@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FinalController;
 use App\Http\Controllers\Admin\BankController;
+use App\Http\Controllers\Admin\DeliveryBoyMapController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
@@ -464,6 +465,12 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'installed', 'licens
     
     Route::get('zones/get-data', [ZoneController::class, 'getData'])->name('zones.get-data');
     Route::resource('zones', ZoneController::class);
+
+
+    // Delivery Boy Map
+    Route::get('delivery-boys-map', [DeliveryBoyMapController::class, 'index'])->name('delivery-boys.map');
+    Route::get('get-drivers', [DeliveryBoyMapController::class, 'getDrivers'])->name('delivery-boys.get-drivers');
+    Route::get('driver-history/{id}', [DeliveryBoyMapController::class, 'getDriverHistory'])->name('delivery-boys.driver-history');
     
 });
 

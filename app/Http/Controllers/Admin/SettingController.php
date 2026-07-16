@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Setting;
+// use Setting;
 use App\Enums\Status;
 use App\Helpers\Support;
 use App\Models\Language;
+use App\Models\Setting;
 use App\Libraries\MyString;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -406,9 +407,9 @@ class SettingController extends BackendController
         $niceNames                = [];
         $notificationSettingArray = $this->validate($request, $this->notificationValidateArray(), [], $niceNames);
         Artisan::call('optimize:clear');
-
         if ($request->hasFile('notification_fcm_json_file')) {
             $previous_file = setting('notification_fcm_json_file');
+            // dd($request->hasFile('notification_fcm_json_file'),$previous_file,File::delete(storage_path('app/firebase/' . $previous_file)));
             if (File::exists(storage_path('app/firebase/' . $previous_file))) {
                 File::delete(storage_path('app/firebase/' . $previous_file));
             }
@@ -418,7 +419,7 @@ class SettingController extends BackendController
             $uniqueFile =  $notificationSettingArray['notification_fcm_json_file'];
             $request->file('notification_fcm_json_file')->move(storage_path('app/firebase/'), $uniqueFile);
         }
-
+        // dd($notificationSettingArray);
         Setting::set($notificationSettingArray);
         Setting::save();
 

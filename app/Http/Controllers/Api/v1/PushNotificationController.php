@@ -17,6 +17,7 @@ class PushNotificationController extends Controller
     
     public function fcmSubscribe(Request $request)
     {
+        // dd($request->all());
         $validation = Validator::make($request->all(),  [
             'device_token' => 'required',
             'topic' => 'required',

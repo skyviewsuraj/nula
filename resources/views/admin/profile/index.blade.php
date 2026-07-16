@@ -17,7 +17,7 @@
                     <div>
                         <h3 class="text-[26px] font-semibold font-client leading-[40px] capitalize">{{ $user->name }}</h3>
                         <span class="block text-sm leading-tight font-normal font-client text-[#6e7191]">{{ @$user->email}}</span>
-                        <span class="text-sm leading-4 font-normal font-client uppercase text-[#6e7191]">{{ @$user->phone }}</span>
+                        <span class="text-sm leading-4 font-normal font-client uppercase text-[#6e7191]">+{{ $user->country_code }} {{ @$user->phone }}</span>
                     </div>
                 </div>
             </div>
@@ -47,7 +47,7 @@
                     <div class="col-12 sm:col-6 !py-1.5">
                         <div class="db-list-item p-0">
                             <span class="db-list-item-title w-full sm:w-1/2">{{ __('levels.phone') }}</span>
-                            <span class="db-list-item-text w-full sm:w-1/2">{{ $user->phone }}</span>
+                            <span class="db-list-item-text w-full sm:w-1/2">+{{ $user->country_code }} {{ $user->phone }}</span>
                         </div>
                     </div>
                     <div class="col-12 sm:col-6 !py-1.5">

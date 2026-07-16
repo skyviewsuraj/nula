@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\v1\AddressController;
 use App\Http\Controllers\Api\v1\AdminCommissionReportController;
 use App\Http\Controllers\Api\v1\AdministratorController;
+use App\Http\Controllers\Api\v1\DriverLocationController;
 use App\Http\Controllers\Api\v1\Auth\LoginController;
 use App\Http\Controllers\Api\v2\Auth\LoginController as LoginControllerV2;
 use App\Http\Controllers\Api\v1\Auth\LogoutController;
@@ -195,6 +196,11 @@ Route::group(['prefix' => 'v1'], function () {
     Route::post('vendor-orders/payment',                               [VendorOrderController::class, 'orderPayment']); 
     Route::get('vendor-orders/{id}/download-attachment',               [VendorOrderController::class, 'attachment']);
     Route::get('vendor-orders/cancel/{id}',                            [VendorOrderController::class, 'orderCancel']); 
+
+
+    Route::post('driver/location/update', [DriverLocationController::class, 'updateLocation']);
+    Route::post('driver/status/update', [DriverLocationController::class, 'updateStatus']);
+    Route::get('driver/location/history', [DriverLocationController::class, 'getHistory']);
 });
 
 
